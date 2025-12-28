@@ -1,0 +1,33 @@
+{
+    "name": "hair-salon-app",
+    "version": "1.0.0",
+    "description": "Smart Hair Salon Visualization & Recommendation System",
+    "main": "backend/server.js",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "dev:backend": "nodemon backend/server.js",
+        "dev:frontend": "cd frontend && npm run dev",
+        "start": "electron frontend/main.js",
+        "build": "cd frontend && npm run build"
+    },
+    "keywords": [
+        "hair-salon",
+        "ai",
+        "gemini",
+        "electron"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@google/genai": "^1.0.0",
+        "@supabase/supabase-js": "^2.47.0",
+        "better-sqlite3": "^11.6.0",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.1"
+    },
+    "devDependencies": {
+        "concurrently": "^9.1.0",
+        "nodemon": "^3.1.7"
+    }
+}

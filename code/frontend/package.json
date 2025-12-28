@@ -1,0 +1,29 @@
+{
+    "name": "hair-salon-frontend",
+    "version": "1.0.0",
+    "description": "Hair Salon Frontend - Electron + React",
+    "main": "main.js",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:react\" \"wait-on http://localhost:5173 && npm run dev:electron\"",
+        "dev:react": "vite",
+        "dev:electron": "electron .",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@mediapipe/face_mesh": "^0.4.1633559619",
+        "@mediapipe/camera_utils": "^0.3.1640029074",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-router-dom": "^7.1.0"
+    },
+    "devDependencies": {
+        "@types/react": "^18.3.12",
+        "@types/react-dom": "^18.3.1",
+        "@vitejs/plugin-react": "^4.3.4",
+        "concurrently": "^9.1.0",
+        "electron": "^33.2.1",
+        "vite": "^6.0.5",
+        "wait-on": "^8.0.1"
+    }
+}
