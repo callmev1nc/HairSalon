@@ -28,7 +28,29 @@ function PreviewPage({ session, updateSession }) {
                     })
                 });
 
-                const data = await response.json();
+                // Check if response is OK
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    try {
+                        const errorJson = JSON.parse(errorText);
+                        throw new Error(errorJson.error || `Server error: ${response.status}`);
+                    } catch {
+                        throw new Error(`Server error: ${response.status} - ${errorText || 'Backend may not be running'}`);
+                    }
+                }
+
+                // Try to parse JSON response
+                const text = await response.text();
+                if (!text) {
+                    throw new Error('Empty response from server - make sure backend is running on port 3001');
+                }
+
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch {
+                    throw new Error('Invalid JSON response from server');
+                }
 
                 if (data.previewImage) {
                     setPreviewImage(data.previewImage);
@@ -38,7 +60,12 @@ function PreviewPage({ session, updateSession }) {
                 }
             } catch (err) {
                 console.error('Preview generation error:', err);
-                setError(err.message);
+                // Provide more helpful error messages
+                if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
+                    setError('Cannot connect to server. Please ensure the backend is running on port 3001.');
+                } else {
+                    setError(err.message);
+                }
                 // Fallback: show original photo with overlay message
                 setPreviewImage(session.capturedPhoto);
             } finally {

@@ -32,7 +32,8 @@ async function generateHairstylePreview({ customerPhoto, hairstyleImage, hairsty
         // Convert hex color to readable name
         const colorName = getColorName(hairColor);
 
-        const prompt = [
+        // Prepare content with text prompt and images
+        const contents = [
             {
                 text: `You are a professional hair stylist AI. Apply the hairstyle from the second image to the person in the first image.
 
@@ -61,16 +62,23 @@ Generate only the final image, no text.`
             }
         ];
 
+        // Use gemini-2.5-flash-image for image generation/editing
         const response = await client.models.generateContent({
-            model: 'gemini-2.5-flash-preview-0514',
-            contents: prompt,
-            generationConfig: {
-                responseModalities: ['image', 'text']
-            }
+            model: 'gemini-2.5-flash-image',
+            contents: contents
         });
 
+        // Check if response has candidates
+        if (!response.candidates || response.candidates.length === 0) {
+            return {
+                success: false,
+                error: 'No response generated from Gemini API'
+            };
+        }
+
         // Extract generated image from response
-        for (const part of response.candidates[0].content.parts) {
+        const parts = response.candidates[0].content.parts;
+        for (const part of parts) {
             if (part.inlineData) {
                 return {
                     success: true,
@@ -79,15 +87,32 @@ Generate only the final image, no text.`
             }
         }
 
+        // If only text was returned, report it
+        const textParts = parts.filter(p => p.text);
+        if (textParts.length > 0) {
+            console.log('Gemini returned text:', textParts.map(p => p.text).join('\n'));
+        }
+
         return {
             success: false,
-            error: 'No image generated in response'
+            error: 'No image generated in response. The model may have returned only text.'
         };
     } catch (error) {
         console.error('Gemini API error:', error);
+
+        // Provide more helpful error messages
+        let errorMessage = error.message;
+        if (error.message.includes('API key')) {
+            errorMessage = 'Invalid API key. Please check your GEMINI_API_KEY in .env file.';
+        } else if (error.message.includes('quota')) {
+            errorMessage = 'API quota exceeded. Please check your Google AI Studio quota.';
+        } else if (error.message.includes('permission')) {
+            errorMessage = 'API permission denied. Make sure your API key has access to image generation.';
+        }
+
         return {
             success: false,
-            error: error.message
+            error: errorMessage
         };
     }
 }
