@@ -4,10 +4,15 @@ const { getUnsyncedRecords, markAsSynced, getDb } = require('./database');
 let supabase = null;
 
 function getSupabase() {
-    if (!supabase && process.env.SUPABASE_URL && process.env.SUPABASE_KEY) {
-        supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+    try {
+        if (!supabase && process.env.SUPABASE_URL && process.env.SUPABASE_KEY) {
+            supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+        }
+        return supabase;
+    } catch (e) {
+        console.error("Error creating Supabase client:", e);
+        return null;
     }
-    return supabase;
 }
 
 function isOnline() {
@@ -16,13 +21,12 @@ function isOnline() {
 
 // Sync local changes to Supabase
 async function syncToCloud() {
-    const client = getSupabase();
-    if (!client) {
-        console.log('⚠️ Supabase not configured, skipping cloud sync');
-        return { success: false, reason: 'not_configured' };
-    }
-
     try {
+        const client = getSupabase();
+        if (!client) {
+            console.log('⚠️ Supabase not configured, skipping cloud sync');
+            return { success: false, reason: 'not_configured' };
+        }
         const unsynced = getUnsyncedRecords();
         let syncedCount = 0;
 

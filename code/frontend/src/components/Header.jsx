@@ -21,6 +21,11 @@ function Header() {
                 </Link>
 
                 <nav className="nav-steps">
+                    {location.pathname !== '/' && (
+                        <Link to="/" className="btn-header-back" title="Change Gender / Start Over">
+                            ↺ <span className="hide-mobile">Change Gender</span>
+                        </Link>
+                    )}
                     {steps.map((step, index) => (
                         <div
                             key={step.path}
