@@ -43,16 +43,22 @@ async function generateHairstylePreview({
       ""
     );
 
+    // Strip data URL prefix from hairstyleImage if present
+    const hairstyleImageBase64 = hairstyleImage.replace(
+      /^data:image\/\w+;base64,/,
+      ""
+    );
+
     // Log for debugging
     console.log("Customer photo base64 length:", customerPhotoBase64.length);
     console.log(
       "Customer photo starts with:",
       customerPhotoBase64.substring(0, 50)
     );
-    console.log("Hairstyle image base64 length:", hairstyleImage.length);
+    console.log("Hairstyle image base64 length:", hairstyleImageBase64.length);
     console.log(
       "Hairstyle image starts with:",
-      hairstyleImage.substring(0, 50)
+      hairstyleImageBase64.substring(0, 50)
     );
 
     // Prepare content with text prompt and images
@@ -71,11 +77,11 @@ Instructions:
 
 Generate only the final image, no text.`,
       },
-      // {
-      //   inlineData: {
-      //     mimeType: "image/jpeg",
-      //     data: customerPhotoBase64,
-      //   },
+      {
+        inlineData: {
+          mimeType: "image/jpeg",
+          data: customerPhotoBase64,
+        },
       // },
       // {
       //   inlineData: {
