@@ -82,13 +82,7 @@ Generate only the final image, no text.`,
           mimeType: "image/jpeg",
           data: customerPhotoBase64,
         },
-      // },
-      // {
-      //   inlineData: {
-      //     mimeType: "image/png",
-      //     data: hairstyleImage,
-      //   },
-      // },
+      },
     ];
 
     // Use gemini-2.5-flash-image for image generation/editing
