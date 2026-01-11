@@ -16,7 +16,9 @@ function App() {
         capturedPhoto: null,
         selectedStyle: null,
         selectedColor: '#1C1C1C',
-        generatedPreview: null
+        selectedColor: '#1C1C1C',
+        generatedPreview: null,
+        landmarks: null
     });
 
     const updateSession = (updates) => {

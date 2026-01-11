@@ -1,311 +1,494 @@
-# Smart Hair Salon Visualization & Recommendation System
+Smart Hair Salon Visualization & Recommendation System
+======================================================
 
-## Project Overview
+Project Overview
+----------------
 
 ### Project Name
+
 💇 Smart Hair Salon Visualization & Recommendation System
 
 ### Platform
-Local desktop application (Laptop-based, offline-first)
+
+Local desktop application (Laptop-based, **offline-first**)
 
 ### Purpose
-To allow customers to:
-- Preview hairstyles and colors in real time using a laptop camera
-- Receive hairstyle recommendations based on face shape and history
-- Save preferences and ratings for future visits
 
-## System Objectives
+To allow customers to:
+
+-   Preview hairstyles and colors in real time using a laptop camera
+
+-   Receive hairstyle recommendations based on face shape, confidence level, and history
+
+-   Compare styles before deciding
+
+-   Save preferences, ratings, and visit history locally
+
+* * * * *
+
+Core UX & Design Principles
+---------------------------
+
+### 🎨 Application Theme
+
+-   Default **white (light) theme**
+
+-   Goals:
+
+    -   Elegant, premium salon appearance
+
+    -   High contrast for hairstyle overlays
+
+    -   Clean and modern UI
+
+-   Design characteristics:
+
+    -   Minimalist layout
+
+    -   Rounded cards and buttons
+
+    -   Soft shadows
+
+    -   Neutral accent colors (gray, beige, soft gold)
+
+> Dark mode may be added as an optional enhancement.
+
+* * * * *
+
+### 🔁 Flexible & Forgiving User Flow
+
+-   Users can **change gender selection at any time**
+
+-   A visible **"Back / Change Gender"** button is always available
+
+-   Changing gender:
+
+    -   Resets hairstyle list
+
+    -   Resets recommendations
+
+    -   Prevents mismatched previews
+
+* * * * *
+
+System Objectives
+-----------------
 
 ### 👨‍💻 Frontend Developer
-- UI / UX
-- Camera integration
-- Hairstyle pre`view & color customization
+
+-   White-theme UI / UX
+
+-   Camera integration
+
+-   Real-time hairstyle overlay
+
+-   Hairstyle comparison mode
+
+-   Gender reselection flow
+
+-   Hairstyle browsing using real images (not icons)
+
+-   Confidence & rating input UI
 
 ### 🧠 AI / Computer Vision Engineer
-- MediaPipe integration
-- Face landmark extraction
-- Face-shape ML module
+
+-   MediaPipe face detection
+
+-   Facial landmark extraction
+
+-   Face-shape ML classification
+
+-   Hair overlay alignment & realism
+
+-   Lighting and color matching
 
 ### 🖥️ Backend Developer
-- API design
-- Rule-based recommendation engine
-- Business logic
+
+-   Rule-based recommendation engine
+
+-   Hairstyle filtering logic
+
+-   Customer history logic
+
+-   Stylist explanation output
 
 ### 🗄️ Database Engineer
-- Local database design
-- Customer history & ratings
-- Offline data handling
+
+-   Local database design
+
+-   Customer history & ratings
+
+-   Hairstyle metadata
+
+-   Offline-first data handling
 
 ### 🧪 QA / Integration
-- Feature testing
-- Accuracy checks
-- Edge cases
 
-## Technology Stack
-- **Frontend**: React / Electron
-- **Backend**: Node.js + Express
-- **Face Detection**: MediaPipe
-- **Face Shape Detection**: Machine Learning model (SVM / Logistic Regression)
-- **Recommendation AI**: Rule-based system
-- **Database**: Local SQLite / MongoDB
-- **Assets**: Free-license or AI-generated hair overlays
+-   Accuracy testing
 
-## System Architecture
+-   Edge case handling (lighting, glasses, hats)
 
-**Flow:**
-`Camera` → `MediaPipe` → `Face Landmarks`
-`Face Landmarks` → `Face Shape ML Module`
-`Face Shape` + `Customer Data` → `Rule-Based Recommendation Engine`
-`Selected Hairstyle` → `Hair Overlay Engine`
-`Ratings & History` → `Local Database`
+-   Performance testing on low-end laptops
 
-### Frontend (UI)
-- Camera View
-- Gender Selection
-- Hairstyle & Color Picker
-- Live Hair Overlay
-- Rating Interface
+* * * * *
 
-### Backend (Node.js / Express)
-- Rule-Based Recommendation Engine
-- Customer Logic
-- Style Filtering
-- Rating Processing
+Technology Stack
+----------------
 
-### AI / CV Layer
-- MediaPipe Face Detection
-- Landmark Extraction
-- Face Shape ML Classification
-- Overlay Position Calculation
+-   **Frontend**: React / Electron
 
-### Local Database
-- Customers
-- Hairstyles
-- Ratings
-- Visit History
+-   **Backend**: Node.js + Express
 
-## Detailed System Flow (Step-by-Step)
-1. User → Camera On
-2. → MediaPipe detects face & landmarks
-3. → ML module classifies face shape
-4. → Hairstyle overlay applied (real-time)
-5. → User selects style & color
-6. → Rule-based AI recommends styles
-7. → User confirms choice
-8. → Haircut performed (offline)
-9. → Post-cut rating saved
-10. → Data stored locally
+-   **Face Detection**: MediaPipe
 
-## AI & Computer Vision Design
-MediaPipe is used for real-time face detection and landmark extraction. A lightweight machine learning model classifies face shape based on landmark geometry. Hairstyle overlays are applied using transparent PNG assets aligned with facial landmarks.
+-   **Face Shape Detection**: ML (SVM / Logistic Regression)
 
-### Responsibility
-- Detect face
-- Extract facial landmarks (468 points)
+-   **Recommendation AI**: Rule-based system
 
-### Used for
-- Hair positioning
-- Head scaling
-- Face tracking
+-   **Database**: SQLite / Local MongoDB
 
-### Face Shape Detection (ML Module)
-**Input:**
-- Landmark distances
-- Face ratios (width, height, jawline)
+-   **Assets**:
 
-**Output:**
-- Face shape category:
-  - Round
-  - Oval
-  - Square
-  - Heart
-  - Diamond
+    -   Free-license hair overlays
 
-**Model Type (Simple & Enough):**
-- Logistic Regression / SVM (pre-trained, bundled locally)
+    -   AI-generated assets
 
-### Hairstyle Overlay System
-**Asset Strategy**
-- Hairstyles collected from:
-  - Free-license sources
-  - AI-generated assets
-- Format:
-  - Transparent PNG
-  - Front-facing
-  - No face
+    -   Google Images used as **reference only**
 
-**Overlay Logic**
-- Position hair using:
-  - Forehead landmarks
-  - Ear landmarks
-- Resize based on face width
-- Rotate based on head tilt
+* * * * *
 
-**Hair Color Customization**
-- Base hair asset (neutral color)
-- Dynamic recoloring using:
-  - Ai Photocraft filters
-  - Hue shifting
-- Benefits:
-  - ✔ Infinite colors
-  - ✔ Minimal assets
+System Architecture
+-------------------
 
-## Recommendation System
-The recommendation system uses rule-based logic:
-- Recommend styles compatible with face shape
-- Boost styles rated 5 stars
-- Block styles rated 1-2 stars
-- Suggest repeating previous successful styles
+`Camera
+ → MediaPipe
+ → Face Landmarks
+ → Face Shape ML Module
+ → Rule-Based Recommendation Engine
+ → Hairstyle Overlay Engine
+ → Rating / Confidence Feedback
+ → Local Database`
+
+* * * * *
+
+Hairstyle Selection System
+--------------------------
+
+### Hairstyle Browsing (Improved Realism)
+
+-   Hairstyles displayed using **real hairstyle reference images**
+
+-   Google Images--style grid layout
+
+-   No icon-based representations
+
+-   Benefits:
+
+    -   Better user understanding
+
+    -   Higher confidence in decisions
+
+    -   More realistic expectations
+
+> ⚠️ Google Images are used only for reference.\
+> Final in-app assets must be royalty-free or custom-made.
+
+* * * * *
+
+### Gender Categories
+
+-   Male
+
+-   Female
+
+-   Unisex
+
+-   User can switch categories anytime
+
+* * * * *
+
+Hair Assets Directory
+---------------------
+
+`assets/hair/
+├── male/
+├── female/
+└── unisex/`
+
+### Asset Requirements
+
+1.  PNG with transparent background
+
+2.  Front-facing orientation
+
+3.  Hair only (no face)
+
+4.  Minimum 512×512 resolution
+
+5.  Neutral/dark base color (for recoloring)
+
+* * * * *
+
+Hairstyle Overlay System (Advanced)
+-----------------------------------
+
+### Overlay Accuracy Improvements
+
+-   Dynamic hairline masking using forehead landmarks
+
+-   Side anchoring using ear landmarks
+
+-   Head tilt rotation
+
+-   Depth illusion using:
+
+    -   Soft shadow under hair
+
+    -   Slight blur near temples
+
+### Lighting & Color Matching
+
+-   Sample average face brightness
+
+-   Adjust:
+
+    -   Hair brightness
+
+    -   Contrast
+
+    -   Saturation
+
+-   Result:
+
+    -   Hair blends naturally with face and environment
+
+* * * * *
+
+Hair Color Customization
+------------------------
+
+-   Neutral base hair assets
+
+-   Dynamic recoloring using:
+
+    -   Hue shifting
+
+    -   AI photo filters
+
+-   Benefits:
+
+    -   Infinite color options
+
+    -   Minimal asset storage
+
+* * * * *
+
+Hairstyle Metadata System (NEW)
+-------------------------------
+
+Each hairstyle includes metadata for smarter recommendations:
+
+`{
+  "styleId": "S12",
+  "length": "short",
+  "volume": "high",
+  "foreheadCoverage": "low",
+  "maintenanceLevel": "medium",
+  "formality": "casual",
+  "compatibleFaceShapes": ["oval", "square"]
+}`
+
+* * * * *
+
+Recommendation System
+---------------------
 
 ### Inputs
-- Gender
-- Face shape
-- Selected styles
-- Past ratings
 
-### Logic Rules
-- **IF** returning customer AND last rating >= 4
-  - → Ask to repeat same hairstyle
-- **IF** face shape == "round"
-  - → Avoid very short styles
-- **IF** rating == 5
-  - → Boost style priority
-- **IF** rating <= 2
-  - → Block style for that customer
+-   Gender
 
-## Database Design
+-   Face shape
 
-- **Customer Table**: `faceId`, `gender`, `preferences`, `visit history`
-- **Hairstyle Table**: `styleId`, `name`, `gender type`, `asset path`
-- **Rating Table**: `customerId`, `styleId`, `stars`, `date`
+-   Hairstyle metadata
 
-### Data Structures
+-   Past ratings
 
-**Customer Table:**
-```json
-{
-  "customerId": "C001",
-  "faceId": "hash",
-  "gender": "male",
-  "favoriteStyles": ["S12"],
-  "blockedStyles": ["S03"],
-  "visitHistory": []
-}
-```
+-   Confidence feedback
 
-**Hair Style Table:**
-```json
-{
-  "styleId": "S12",
-  "name": "Classic Fade",
-  "genderType": "male",
-  "compatibleFaceShapes": ["oval", "square"],
-  "assetPath": "/assets/hair/male/fade.png"
-}
-```
+### Rule Examples
 
-**Rating Table:**
-```json
-{
-  "customerId": "C001",
-  "styleId": "S12",
-  "stars": 5,
-  "date": "2025-01-12"
-}
-```
+-   **IF** returning customer AND last rating ≥ 4\
+    → Suggest same hairstyle
 
-## Folder Structure
-```text
-hair-salon-app/
-│
-├── frontend/
-│   ├── components/
-│   ├── pages/
-│   ├── services/
-│   └── App.jsx
-│
-├── backend/
-│   ├── controllers/
-│   ├── routes/
-│   ├── services/
-│   └── server.js
-│
-├── ai/
-│   ├── mediapipe/
-│   ├── face-shape-model/
-│   └── overlay-engine/
-│
-├── assets/
-│   └── hair/
-│
-├── database/
-│   └── local.db
-│
-└── docs/
-```
+-   **IF** face shape == "round"\
+    → Avoid very short styles
 
-## Development Phases
+-   **IF** rating == 5\
+    → Boost priority
 
-### Phase 1 - MVP
-- Camera + MediaPipe
-- Hair overlay
-- Gender selection
-- Rule-based recommendation
-- Local DB
-- Rating system
+-   **IF** rating ≤ 2\
+    → Block style
 
-### Phase 2 - Enhancement
-- AI-generated assets
-- Face similarity check
-- Stylist dashboard
-- Before / after comparison
+-   **IF** confidence score ≥ 4\
+    → Increase future recommendation weight
 
-## Conclusion
-This system combines computer vision, artificial intelligence, and user-centered design to enhance the hair salon experience while remaining practical and offline-capable.
+* * * * *
 
-## User Stories
+Smart Comparison Mode (NEW)
+---------------------------
 
-**US-01: Gender Selection**
-As a customer, I want to select my gender (male or female) so that the system shows hairstyles relevant to me.
+-   Side-by-side hairstyle comparison
 
-**US-02: Camera Face Detection**
-As a customer, I want the system to detect my face using the laptop camera so that hairstyles can be aligned correctly to my head.
+-   Same face, same lighting
 
-**US-03: Face Shape Analysis**
-As a customer, I want the system to automatically detect my face shape so that I can receive suitable hairstyle recommendations.
+-   Toggle:
 
-**US-04: Hairstyle Preview**
-As a customer, I want to preview different hairstyles in real time on my face so that I can imagine how I will look after the haircut.
+    -   Style A vs Style B
 
-**US-05: Hair Color Customization**
-As a customer, I want to customize the hair color of the selected hairstyle so that I can preview different color options.
+    -   Before vs After
 
-**US-06: Unisex Hairstyles**
-As a customer, I want to see unisex hairstyle options so that I am not limited by gender-specific styles.
+-   Helps users decide between similar cuts
 
-**US-07: AI Hairstyle Recommendation**
-As a customer, I want the system to recommend hairstyles based on my face shape and history so that I can easily choose a suitable style.
+* * * * *
 
-**US-08: Hairstyle Confirmation**
-As a customer, I want to confirm my selected hairstyle so that the hair stylist can follow it during the haircut.
+Hairstylist Assistance Mode (NEW)
+---------------------------------
 
-**US-09: Returning Customer Recognition**
-As a returning customer, I want the system to recognize me so that it can suggest my previous successful hairstyle.
+-   Dedicated stylist view showing:
 
-**US-10: Post-Cut Rating**
-As a customer, I want to rate my haircut from 1 to 5 stars so that the system can learn my preferences.
+    -   Detected face shape
 
-**US-11: Recommendation Based on Ratings**
-As a customer, I want the system to recommend hairstyles I rated highly and avoid those I disliked.
+    -   Recommended styles
 
-**US-12: Customer History Storage**
-As a customer, I want my haircut history to be stored locally so that future visits are faster and more personalized.
+    -   Customer history
 
-**US-13: Offline Usage**
-As a salon owner, I want the system to work offline so that it can be used without internet access.
+    -   AI explanation
 
-**US-14: Hairstylist View**
-As a hairstylist, I want to see the customer's selected hairstyle so that I can accurately perform the haircut.
+Example:
 
-**US-15: System Data Security**
-As a salon owner, I want customer data to be stored locally so that privacy is maintained.
+> "Recommended because it elongates a round face and was rated 5★ previously."
+
+* * * * *
+
+Customer Feedback System
+------------------------
+
+### Post-Preview Feedback
+
+-   Rating: ⭐ 1--5
+
+-   Confidence level: 1--5
+
+### Why Confidence Matters
+
+-   Confidence ≠ satisfaction
+
+-   Improves long-term personalization
+
+* * * * *
+
+Edge Case Handling & UX Messages
+--------------------------------
+
+Handled scenarios:
+
+-   Glasses
+
+-   Hats
+
+-   Beards
+
+-   Poor lighting
+
+-   Partial face visibility
+
+Example UX message:
+
+> "Please face the camera directly for better accuracy."
+
+* * * * *
+
+Performance Optimization
+------------------------
+
+-   MediaPipe models cached locally
+
+-   Lazy loading of hairstyle assets
+
+-   Reduced FPS when face is stable
+
+-   Optimized for low-end laptops
+
+* * * * *
+
+Privacy, Ethics & Security
+--------------------------
+
+-   All face data stored **locally**
+
+-   No cloud uploads
+
+-   No biometric sharing
+
+-   User consent notice required
+
+-   Image licensing respected
+
+* * * * *
+
+Database Design
+---------------
+
+### Tables
+
+-   Customer
+
+-   Hairstyle (with metadata)
+
+-   Rating
+
+-   Confidence Feedback
+
+* * * * *
+
+Development Phases
+------------------
+
+### Phase 1 -- MVP
+
+-   White-theme UI
+
+-   Camera + MediaPipe
+
+-   Hairstyle overlay
+
+-   Gender selection + reselection
+
+-   Hairstyle browsing (real images)
+
+-   Rule-based recommendation
+
+-   Local database
+
+-   Rating + confidence feedback
+
+### Phase 2 -- Enhancement
+
+-   AI-generated assets
+
+-   Hairstyle comparison mode
+
+-   Hairstylist dashboard
+
+-   Lighting-aware overlays
+
+-   Before / after export
+
+-   Optional dark mode
+
+* * * * *
+
+Conclusion
+----------
+
+This system combines **computer vision**, **AI**, and **human-centered design** to deliver a realistic, privacy-respecting, offline-capable smart salon experience. The focus on realism, flexibility, and stylist collaboration makes it suitable for both academic and real-world deployment.

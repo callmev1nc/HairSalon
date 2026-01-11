@@ -12,7 +12,7 @@
 
 /* Header Styles */
 .header {
-    background: rgba(15, 15, 26, 0.8);
+    background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
@@ -430,7 +430,7 @@
 .loading-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 15, 26, 0.9);
+    background: rgba(255, 255, 255, 0.9);
     display: flex;
     flex-direction: column;
     align-items: center;

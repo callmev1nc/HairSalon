@@ -124,14 +124,18 @@ function CameraPage({ session, updateSession }) {
         loadFaceMesh();
     }, []);
 
+    const [currentLandmarks, setCurrentLandmarks] = useState(null);
+
     const onFaceResults = useCallback((results) => {
         if (results.multiFaceLandmarks && results.multiFaceLandmarks.length > 0) {
             setFaceDetected(true);
             const landmarks = results.multiFaceLandmarks[0];
+            setCurrentLandmarks(landmarks);
             const shape = detectFaceShape(landmarks);
             setFaceShape(shape);
         } else {
             setFaceDetected(false);
+            setCurrentLandmarks(null);
         }
     }, []);
 
@@ -174,7 +178,8 @@ function CameraPage({ session, updateSession }) {
 
         updateSession({
             capturedPhoto: photoData,
-            faceShape: faceShape || 'oval'
+            faceShape: faceShape || 'oval',
+            landmarks: currentLandmarks
         });
 
         navigate('/styles');
