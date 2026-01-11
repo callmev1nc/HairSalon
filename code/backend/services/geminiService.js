@@ -4,7 +4,7 @@ let ai = null;
 
 function getAI() {
     if (!ai && process.env.GEMINI_API_KEY) {
-        ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+        ai = new GoogleGenAI(process.env.GEMINI_API_KEY);
     }
     return ai;
 }
@@ -62,9 +62,9 @@ Generate only the final image, no text.`
             }
         ];
 
-        // Use gemini-2.5-flash-image for image generation/editing
+        // Use gemini-2.0-flash-exp for image generation/editing
         const response = await client.models.generateContent({
-            model: 'gemini-2.5-flash-image',
+            model: 'gemini-2.0-flash-exp',
             contents: contents
         });
 

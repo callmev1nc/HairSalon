@@ -16,7 +16,7 @@ const sampleHairstyles = [
         name: 'Classic Fade',
         genderType: 'male',
         compatibleFaceShapes: ['oval', 'square', 'diamond'],
-        assetPath: '/assets/hair/male/fade.png',
+        assetPath: '/assets/hair/male/fade.svg',
         description: 'Timeless short sides with gradual fade'
     },
     {
@@ -24,7 +24,7 @@ const sampleHairstyles = [
         name: 'Undercut',
         genderType: 'male',
         compatibleFaceShapes: ['oval', 'heart', 'diamond'],
-        assetPath: '/assets/hair/male/undercut.png',
+        assetPath: '/assets/hair/male/undercut.svg',
         description: 'Disconnected sides with longer top'
     },
     {
@@ -32,7 +32,7 @@ const sampleHairstyles = [
         name: 'Pompadour',
         genderType: 'male',
         compatibleFaceShapes: ['round', 'oval', 'square'],
-        assetPath: '/assets/hair/male/pompadour.png',
+        assetPath: '/assets/hair/male/pompadour.svg',
         description: 'Volume on top swept back'
     },
     {
@@ -40,7 +40,7 @@ const sampleHairstyles = [
         name: 'Crew Cut',
         genderType: 'male',
         compatibleFaceShapes: ['oval', 'square'],
-        assetPath: '/assets/hair/male/crew.png',
+        assetPath: '/assets/hair/male/crew.svg',
         description: 'Short and professional'
     },
     {
@@ -48,7 +48,7 @@ const sampleHairstyles = [
         name: 'Textured Quiff',
         genderType: 'male',
         compatibleFaceShapes: ['round', 'diamond', 'oval'],
-        assetPath: '/assets/hair/male/quiff.png',
+        assetPath: '/assets/hair/male/quiff.svg',
         description: 'Modern textured style with height'
     },
 
@@ -58,7 +58,7 @@ const sampleHairstyles = [
         name: 'Long Layers',
         genderType: 'female',
         compatibleFaceShapes: ['round', 'oval', 'square'],
-        assetPath: '/assets/hair/female/layers.png',
+        assetPath: '/assets/hair/female/layers.svg',
         description: 'Flowing layers add movement and dimension'
     },
     {
@@ -66,7 +66,7 @@ const sampleHairstyles = [
         name: 'Bob Cut',
         genderType: 'female',
         compatibleFaceShapes: ['oval', 'heart', 'diamond'],
-        assetPath: '/assets/hair/female/bob.png',
+        assetPath: '/assets/hair/female/bob.svg',
         description: 'Classic chin-length bob'
     },
     {
@@ -74,7 +74,7 @@ const sampleHairstyles = [
         name: 'Pixie Cut',
         genderType: 'female',
         compatibleFaceShapes: ['oval', 'heart'],
-        assetPath: '/assets/hair/female/pixie.png',
+        assetPath: '/assets/hair/female/pixie.svg',
         description: 'Short and playful'
     },
     {
@@ -82,7 +82,7 @@ const sampleHairstyles = [
         name: 'Beach Waves',
         genderType: 'female',
         compatibleFaceShapes: ['round', 'square', 'oval'],
-        assetPath: '/assets/hair/female/waves.png',
+        assetPath: '/assets/hair/female/waves.svg',
         description: 'Relaxed wavy texture'
     },
     {
@@ -90,7 +90,7 @@ const sampleHairstyles = [
         name: 'Sleek Straight',
         genderType: 'female',
         compatibleFaceShapes: ['oval', 'diamond', 'heart'],
-        assetPath: '/assets/hair/female/straight.png',
+        assetPath: '/assets/hair/female/straight.svg',
         description: 'Smooth and polished'
     },
 
@@ -100,7 +100,7 @@ const sampleHairstyles = [
         name: 'Textured Crop',
         genderType: 'unisex',
         compatibleFaceShapes: ['oval', 'square', 'round', 'diamond'],
-        assetPath: '/assets/hair/unisex/crop.png',
+        assetPath: '/assets/hair/unisex/crop.svg',
         description: 'Modern textured short cut'
     },
     {
@@ -108,7 +108,7 @@ const sampleHairstyles = [
         name: 'Buzz Cut',
         genderType: 'unisex',
         compatibleFaceShapes: ['oval', 'square'],
-        assetPath: '/assets/hair/unisex/buzz.png',
+        assetPath: '/assets/hair/unisex/buzz.svg',
         description: 'Ultra short and low maintenance'
     }
 ];
