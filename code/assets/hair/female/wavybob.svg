@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="wavybobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5C4033"/>
+      <stop offset="50%" style="stop-color:#3D2314"/>
+      <stop offset="100%" style="stop-color:#2C1810"/>
+    </linearGradient>
+  </defs>
+  <!-- Wavy Bob - Chin length with waves -->
+  <ellipse cx="100" cy="85" rx="78" ry="75" fill="url(#wavybobGrad)" opacity="0.86"/>
+  <!-- Wavy sections -->
+  <path d="M 45 60 Q 40 80 45 100 Q 50 120 45 135" stroke="url(#wavybobGrad)" stroke-width="22" fill="url(#wavybobGrad)" opacity="0.88"/>
+  <path d="M 70 55 Q 65 78 70 105 Q 75 125 70 145" stroke="url(#wavybobGrad)" stroke-width="24" fill="url(#wavybobGrad)" opacity="0.88"/>
+  <path d="M 100 50 Q 95 75 100 110 Q 105 130 100 150" stroke="url(#wavybobGrad)" stroke-width="26" fill="url(#wavybobGrad)" opacity="0.88"/>
+  <path d="M 130 55 Q 135 78 130 105 Q 125 125 130 145" stroke="url(#wavybobGrad)" stroke-width="24" fill="url(#wavybobGrad)" opacity="0.88"/>
+  <path d="M 155 60 Q 160 80 155 100 Q 150 120 155 135" stroke="url(#wavybobGrad)" stroke-width="22" fill="url(#wavybobGrad)" opacity="0.88"/>
+  <!-- Wave definition -->
+  <path d="M 50 85 Q 55 95 50 105" stroke="#2C1810" stroke-width="1.5" opacity="0.3" fill="none"/>
+  <path d="M 150 85 Q 145 95 150 105" stroke="#2C1810" stroke-width="1.5" opacity="0.3" fill="none"/>
+</svg>

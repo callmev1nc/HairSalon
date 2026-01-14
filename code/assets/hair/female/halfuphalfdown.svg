@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="halfupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5C4033"/>
+      <stop offset="50%" style="stop-color:#3D2314"/>
+      <stop offset="100%" style="stop-color:#2C1810"/>
+    </linearGradient>
+  </defs>
+  <!-- Half Up Half Down - Top section pinned, bottom loose -->
+  <ellipse cx="100" cy="75" rx="82" ry="90" fill="url(#halfupGrad)" opacity="0.84"/>
+  <!-- Bottom section loose -->
+  <path d="M 45 70 Q 40 100 50 140" stroke="url(#halfupGrad)" stroke-width="20" fill="url(#halfupGrad)" opacity="0.87"/>
+  <path d="M 70 65 Q 65 100 75 155" stroke="url(#halfupGrad)" stroke-width="22" fill="url(#halfupGrad)" opacity="0.87"/>
+  <path d="M 100 62 Q 95 100 105 160" stroke="url(#halfupGrad)" stroke-width="24" fill="url(#halfupGrad)" opacity="0.87"/>
+  <path d="M 130 65 Q 135 100 125 155" stroke="url(#halfupGrad)" stroke-width="22" fill="url(#halfupGrad)" opacity="0.87"/>
+  <path d="M 155 70 Q 160 100 150 140" stroke="url(#halfupGrad)" stroke-width="20" fill="url(#halfupGrad)" opacity="0.87"/>
+  <!-- Top section pinned up -->
+  <ellipse cx="100" cy="42" rx="50" ry="28" fill="url(#halfupGrad)" opacity="0.95"/>
+  <ellipse cx="100" cy="40" rx="42" ry="22" fill="url(#halfupGrad)"/>
+  <!-- Small pin/holder -->
+  <circle cx="100" cy="55" r="6" fill="#1C1008" opacity="0.6"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="ponytailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5C4033"/>
+      <stop offset="50%" style="stop-color:#3D2314"/>
+      <stop offset="100%" style="stop-color:#2C1810"/>
+    </linearGradient>
+  </defs>
+  <!-- Ponytail - Classic gathered hair -->
+  <ellipse cx="100" cy="55" rx="75" ry="45" fill="url(#ponytailGrad)" opacity="0.9"/>
+  <!-- Smooth top -->
+  <ellipse cx="100" cy="50" rx="70" ry="40" fill="url(#ponytailGrad)"/>
+  <!-- Ponytail hanging down -->
+  <ellipse cx="100" cy="140" rx="25" ry="60" fill="url(#ponytailGrad)" opacity="0.95"/>
+  <path d="M 85 85 Q 90 110 85 160" stroke="url(#ponytailGrad)" stroke-width="22" fill="url(#ponytailGrad)" opacity="0.9"/>
+  <path d="M 100 85 Q 100 115 100 170" stroke="url(#ponytailGrad)" stroke-width="24" fill="url(#ponytailGrad)" opacity="0.9"/>
+  <path d="M 115 85 Q 110 110 115 160" stroke="url(#ponytailGrad)" stroke-width="22" fill="url(#ponytailGrad)" opacity="0.9"/>
+  <!-- Hair tie/holder -->
+  <ellipse cx="100" cy="95" rx="28" ry="8" fill="#1C1008" opacity="0.7"/>
+</svg>

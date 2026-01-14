@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sidebangsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5C4033"/>
+      <stop offset="50%" style="stop-color:#3D2314"/>
+      <stop offset="100%" style="stop-color:#2C1810"/>
+    </linearGradient>
+  </defs>
+  <!-- Side Bangs - Swept to one side -->
+  <ellipse cx="100" cy="70" rx="80" ry="88" fill="url(#sidebangsGrad)" opacity="0.86"/>
+  <!-- Main body -->
+  <ellipse cx="100" cy="72" rx="75" ry="83" fill="url(#sidebangsGrad)"/>
+  <!-- Side swept bangs (to left) -->
+  <path d="M 70 45 Q 60 55 50 70 Q 45 85 50 100" stroke="url(#sidebangsGrad)" stroke-width="20" fill="url(#sidebangsGrad)" opacity="0.9"/>
+  <path d="M 80 42 Q 72 58 65 75 Q 60 90 62 105" stroke="url(#sidebangsGrad)" stroke-width="18" fill="url(#sidebangsGrad)" opacity="0.9"/>
+  <ellipse cx="62" cy="70" rx="22" ry="35" fill="url(#sidebangsGrad)" opacity="0.88"/>
+  <!-- Right side shorter -->
+  <path d="M 130 48 Q 140 60 145 80" stroke="url(#sidebangsGrad)" stroke-width="12" fill="none" opacity="0.85"/>
+  <!-- Top volume -->
+  <ellipse cx="100" cy="50" rx="62" ry="35" fill="url(#sidebangsGrad)"/>
+</svg>

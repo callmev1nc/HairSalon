@@ -360,6 +360,19 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
+.custom-color-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.2s ease;
+}
+
+.custom-color-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
 /* Preview Page */
 .preview-page {
     padding: var(--spacing-xl);
