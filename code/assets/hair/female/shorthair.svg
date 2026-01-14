@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="shorthairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5C4033"/>
+      <stop offset="50%" style="stop-color:#3D2314"/>
+      <stop offset="100%" style="stop-color:#2C1810"/>
+    </linearGradient>
+  </defs>
+  <!-- Short Hair - Above shoulders, easy maintenance -->
+  <ellipse cx="100" cy="65" rx="76" ry="50" fill="url(#shorthairGrad)" opacity="0.9"/>
+  <!-- Main shape -->
+  <ellipse cx="100" cy="67" rx="72" ry="46" fill="url(#shorthairGrad)"/>
+  <!-- Short sides -->
+  <path d="M 45 55 Q 40 70 45 90" stroke="url(#shorthairGrad)" stroke-width="16" fill="url(#shorthairGrad)" opacity="0.88"/>
+  <path d="M 155 55 Q 160 70 155 90" stroke="url(#shorthairGrad)" stroke-width="16" fill="url(#shorthairGrad)" opacity="0.88"/>
+  <!-- Textured top -->
+  <ellipse cx="100" cy="52" rx="58" ry="32" fill="url(#shorthairGrad)"/>
+  <!-- Slight texture at ends -->
+  <path d="M 50 75 L 48 88" stroke="#2C1810" stroke-width="1" opacity="0.25" fill="none"/>
+  <path d="M 150 75 L 152 88" stroke="#2C1810" stroke-width="1" opacity="0.25" fill="none"/>
+  <!-- Subtle layering -->
+  <ellipse cx="100" cy="70" rx="60" ry="35" fill="url(#shorthairGrad)" opacity="0.95"/>
+</svg>
