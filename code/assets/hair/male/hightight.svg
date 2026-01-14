@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="tightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3D2314"/>
+      <stop offset="50%" style="stop-color:#2C1810"/>
+      <stop offset="100%" style="stop-color:#1C1008"/>
+    </linearGradient>
+  </defs>
+  <!-- High and Tight - Military style with very short sides -->
+  <ellipse cx="100" cy="70" rx="75" ry="45" fill="url(#tightGrad)" opacity="0.9"/>
+  <!-- Extremely short sides (almost skin) -->
+  <ellipse cx="40" cy="80" rx="25" ry="35" fill="url(#tightGrad)" opacity="0.5"/>
+  <ellipse cx="160" cy="80" rx="25" ry="35" fill="url(#tightGrad)" opacity="0.5"/>
+  <!-- Short back -->
+  <ellipse cx="100" cy="100" rx="50" ry="20" fill="url(#tightGrad)" opacity="0.6"/>
+  <!-- Slightly longer top -->
+  <ellipse cx="100" cy="55" rx="45" ry="30" fill="url(#tightGrad)"/>
+  <!-- Defined transition line -->
+  <path d="M 50 60 Q 45 75 50 95" stroke="#1C1008" stroke-width="2" opacity="0.4" fill="none"/>
+  <path d="M 150 60 Q 155 75 150 95" stroke="#1C1008" stroke-width="2" opacity="0.4" fill="none"/>
+</svg>

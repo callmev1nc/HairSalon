@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="ivyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3D2314"/>
+      <stop offset="50%" style="stop-color:#2C1810"/>
+      <stop offset="100%" style="stop-color:#1C1008"/>
+    </linearGradient>
+  </defs>
+  <!-- Ivy League - Longer crew cut, preppy style -->
+  <ellipse cx="100" cy="68" rx="77" ry="47" fill="url(#ivyGrad)" opacity="0.9"/>
+  <!-- Sides short but not buzzed -->
+  <ellipse cx="100" cy="75" rx="72" ry="42" fill="url(#ivyGrad)"/>
+  <!-- Top longer than crew cut -->
+  <ellipse cx="100" cy="55" rx="55" ry="35" fill="url(#ivyGrad)"/>
+  <!-- Front slight bangs -->
+  <path d="M 70 50 Q 85 40 100 45 Q 115 40 130 50" stroke="url(#ivyGrad)" stroke-width="12" fill="url(#ivyGrad)"/>
+  <!-- Clean edges -->
+  <path d="M 40 60 Q 35 75 40 90" stroke="#1C1008" stroke-width="1" fill="none" opacity="0.3"/>
+  <path d="M 160 60 Q 165 75 160 90" stroke="#1C1008" stroke-width="1" fill="none" opacity="0.3"/>
+</svg>
