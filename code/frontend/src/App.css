@@ -373,6 +373,283 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+/* ========================================
+   PROFESSIONAL COLOR SECTION CARD
+   ======================================== */
+
+/* Color Section Card */
+.color-section-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    max-width: 800px;
+    margin: 24px auto;
+    border: 1px solid #f0f0f0;
+}
+
+/* Header with current selection */
+.color-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.color-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1a1a2e;
+    font-weight: 700;
+}
+
+.current-color-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.color-preview-large {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.color-preview-large:hover {
+    transform: scale(1.05);
+}
+
+.color-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.color-name {
+    font-weight: 600;
+    color: #1a1a2e;
+    font-size: 0.95rem;
+}
+
+.color-hex {
+    font-size: 0.85rem;
+    color: #6366f1;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Preset colors row */
+.preset-colors-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Override existing hair-color styles for new design */
+.color-section-card .hair-color {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    background-clip: padding-box;
+}
+
+.color-section-card .hair-color:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-section-card .hair-color.selected {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.color-section-card .hair-color.selected::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom color button - professional styling */
+.color-section-card .custom-color-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px dashed #cbd5e1;
+    background: linear-gradient(135deg,
+        #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%,
+        #96ceb4 75%, #ffeaa7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1.25rem;
+    position: relative;
+}
+
+.color-section-card .custom-color-btn:hover {
+    transform: scale(1.1);
+    border-color: #6366f1;
+    border-style: solid;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.color-section-card .custom-color-btn.selected {
+    border-style: solid;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+/* Custom color panel (collapsible) */
+.custom-color-panel {
+    margin-top: 16px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.custom-color-content {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.custom-color-content input[type="color"] {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.custom-color-content input[type="color"]:hover {
+    transform: scale(1.05);
+}
+
+.custom-color-content input[type="text"] {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #1a1a2e;
+    transition: all 0.2s;
+    background: white;
+}
+
+.custom-color-content input[type="text"]:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.custom-color-preview {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.custom-color-preview:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .color-section-card {
+        padding: 16px;
+        margin: 16px;
+    }
+
+    .color-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .current-color-display {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .preset-colors-row {
+        gap: 8px;
+    }
+
+    .color-section-card .hair-color,
+    .color-section-card .custom-color-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+
+    .custom-color-panel {
+        padding: 16px;
+    }
+
+    .custom-color-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .custom-color-content input[type="color"] {
+        width: 100%;
+        height: 50px;
+    }
+
+    .custom-color-preview {
+        width: 100%;
+        height: 40px;
+    }
+}
+
 /* Preview Page */
 .preview-page {
     padding: var(--spacing-xl);

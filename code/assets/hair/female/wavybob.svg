@@ -1,20 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
   <defs>
-    <linearGradient id="wavybobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#5C4033"/>
-      <stop offset="50%" style="stop-color:#3D2314"/>
-      <stop offset="100%" style="stop-color:#2C1810"/>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5dcc3"/>
+      <stop offset="100%" style="stop-color:#e8c4a8"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a3728"/>
+      <stop offset="50%" style="stop-color:#3d2b1f"/>
+      <stop offset="100%" style="stop-color:#2c1f16"/>
     </linearGradient>
   </defs>
-  <!-- Wavy Bob - Chin length with waves -->
-  <ellipse cx="100" cy="85" rx="78" ry="75" fill="url(#wavybobGrad)" opacity="0.86"/>
-  <!-- Wavy sections -->
-  <path d="M 45 60 Q 40 80 45 100 Q 50 120 45 135" stroke="url(#wavybobGrad)" stroke-width="22" fill="url(#wavybobGrad)" opacity="0.88"/>
-  <path d="M 70 55 Q 65 78 70 105 Q 75 125 70 145" stroke="url(#wavybobGrad)" stroke-width="24" fill="url(#wavybobGrad)" opacity="0.88"/>
-  <path d="M 100 50 Q 95 75 100 110 Q 105 130 100 150" stroke="url(#wavybobGrad)" stroke-width="26" fill="url(#wavybobGrad)" opacity="0.88"/>
-  <path d="M 130 55 Q 135 78 130 105 Q 125 125 130 145" stroke="url(#wavybobGrad)" stroke-width="24" fill="url(#wavybobGrad)" opacity="0.88"/>
-  <path d="M 155 60 Q 160 80 155 100 Q 150 120 155 135" stroke="url(#wavybobGrad)" stroke-width="22" fill="url(#wavybobGrad)" opacity="0.88"/>
-  <!-- Wave definition -->
-  <path d="M 50 85 Q 55 95 50 105" stroke="#2C1810" stroke-width="1.5" opacity="0.3" fill="none"/>
-  <path d="M 150 85 Q 145 95 150 105" stroke="#2C1810" stroke-width="1.5" opacity="0.3" fill="none"/>
+
+  <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+  <ellipse cx="100" cy="130" rx="42" ry="50" fill="url(#skinGrad)"/>
+  <rect x="88" y="165" width="24" height="25" fill="url(#skinGrad)"/>
+
+  <!-- Wavy Bob: Chin length with waves -->
+  <ellipse cx="100" cy="98" rx="82" ry="92" fill="url(#hairGrad)" opacity="0.86"/>
+  <path d="M 42 78 Q 38 105 47 142" stroke="url(#hairGrad)" stroke-width="22" fill="url(#hairGrad)" opacity="0.88"/>
+  <path d="M 68 73 Q 62 105 72 155" stroke="url(#hairGrad)" stroke-width="24" fill="url(#hairGrad)" opacity="0.88"/>
+  <path d="M 100 70 Q 93 110 102 160" stroke="url(#hairGrad)" stroke-width="26" fill="url(#hairGrad)" opacity="0.88"/>
+  <path d="M 132 73 Q 138 105 128 155" stroke="url(#hairGrad)" stroke-width="24" fill="url(#hairGrad)" opacity="0.88"/>
+  <path d="M 158 78 Q 162 105 153 142" stroke="url(#hairGrad)" stroke-width="22" fill="url(#hairGrad)" opacity="0.88"/>
+  <ellipse cx="100" cy="65" rx="58" ry="36" fill="url(#hairGrad)"/>
+  <path d="M 52 98 Q 57 108 52 118" stroke="#2c1f16" stroke-width="1.5" opacity="0.25" fill="none"/>
+  <path d="M 148 98 Q 143 108 148 118" stroke="#2c1f16" stroke-width="1.5" opacity="0.25" fill="none"/>
 </svg>

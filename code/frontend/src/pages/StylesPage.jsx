@@ -141,10 +141,27 @@ function StylesPage({ session, updateSession }) {
                         ))}
                     </div>
 
-                    {/* Color Selection */}
-                    <div className="color-section" style={{ maxWidth: 800, margin: '24px auto' }}>
-                        <h3>🎨 Choose Hair Color</h3>
-                        <div className="hair-colors">
+                    {/* Color Selection - Professional Card Design */}
+                    <div className="color-section-card">
+                        {/* Header with current selection */}
+                        <div className="color-header">
+                            <h3>🎨 Hair Color</h3>
+                            <div className="current-color-display">
+                                <div
+                                    className="color-preview-large"
+                                    style={{ backgroundColor: selectedColor }}
+                                />
+                                <div className="color-info">
+                                    <div className="color-name">
+                                        {HAIR_COLORS.find(c => c.hex === selectedColor)?.name || 'Custom'}
+                                    </div>
+                                    <div className="color-hex">{selectedColor.toUpperCase()}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Preset colors row */}
+                        <div className="preset-colors-row">
                             {HAIR_COLORS.map((color) => (
                                 <button
                                     key={color.id}
@@ -154,102 +171,44 @@ function StylesPage({ session, updateSession }) {
                                     title={color.name}
                                 />
                             ))}
-                            {/* Custom Color Picker Button */}
-                            <div style={{ position: 'relative', display: 'inline-block' }}>
-                                <button
-                                    className={`hair-color custom-color-btn ${!HAIR_COLORS.find(c => c.hex === selectedColor) ? 'selected' : ''}`}
-                                    style={{
-                                        background: `linear-gradient(135deg, #ff0000 0%, #00ff00 25%, #0000ff 50%, #ffff00 75%, #ff00ff 100%)`,
-                                        border: '2px solid rgba(255,255,255,0.3)'
-                                    }}
-                                    onClick={() => setShowCustomColorPicker(!showCustomColorPicker)}
-                                    title="Custom Color"
-                                >
-                                    🎨
-                                </button>
-                                {showCustomColorPicker && (
-                                    <div style={{
-                                        position: 'absolute',
-                                        top: '100%',
-                                        left: 0,
-                                        marginTop: '10px',
-                                        padding: '16px',
-                                        background: 'white',
-                                        borderRadius: '12px',
-                                        boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
-                                        zIndex: 1000,
-                                        minWidth: '200px'
-                                    }}>
-                                        <div style={{ marginBottom: '12px', fontWeight: 'bold', color: '#1a1a2e' }}>
-                                            Custom Color
-                                        </div>
-                                        <input
-                                            type="color"
-                                            value={selectedColor}
-                                            onChange={handleCustomColorChange}
-                                            style={{
-                                                width: '100%',
-                                                height: '50px',
-                                                border: '2px solid #e0e0e0',
-                                                borderRadius: '8px',
-                                                cursor: 'pointer'
-                                            }}
-                                        />
-                                        <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                            <input
-                                                type="text"
-                                                value={selectedColor}
-                                                onChange={(e) => {
-                                                    const color = e.target.value;
-                                                    if (/^#[0-9A-Fa-f]{6}$/.test(color)) {
-                                                        setSelectedColor(color);
-                                                        updateSession({ selectedColor: color });
-                                                    }
-                                                }}
-                                                placeholder="#000000"
-                                                style={{
-                                                    flex: 1,
-                                                    padding: '8px 12px',
-                                                    border: '2px solid #e0e0e0',
-                                                    borderRadius: '6px',
-                                                    fontSize: '14px',
-                                                    textTransform: 'uppercase'
-                                                }}
-                                            />
-                                            <div
-                                                style={{
-                                                    width: '40px',
-                                                    height: '40px',
-                                                    borderRadius: '8px',
-                                                    backgroundColor: selectedColor,
-                                                    border: '2px solid #e0e0e0'
-                                                }}
-                                            />
-                                        </div>
-                                        <button
-                                            onClick={() => setShowCustomColorPicker(false)}
-                                            style={{
-                                                marginTop: '12px',
-                                                width: '100%',
-                                                padding: '10px',
-                                                background: '#6366f1',
-                                                color: 'white',
-                                                border: 'none',
-                                                borderRadius: '8px',
-                                                cursor: 'pointer',
-                                                fontSize: '14px',
-                                                fontWeight: 'bold'
-                                            }}
-                                        >
-                                            Done
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
+                            {/* Custom Color Button */}
+                            <button
+                                className={`custom-color-btn ${!HAIR_COLORS.find(c => c.hex === selectedColor) ? 'selected' : ''}`}
+                                onClick={() => setShowCustomColorPicker(!showCustomColorPicker)}
+                                title="Custom Color"
+                            >
+                                ✨
+                            </button>
                         </div>
-                        <p className="text-muted mt-sm">
-                            Selected: {HAIR_COLORS.find(c => c.hex === selectedColor)?.name || `Custom (${selectedColor.toUpperCase()})`}
-                        </p>
+
+                        {/* Inline Custom Color Picker Panel */}
+                        {showCustomColorPicker && (
+                            <div className="custom-color-panel">
+                                <div className="custom-color-content">
+                                    <input
+                                        type="color"
+                                        value={selectedColor}
+                                        onChange={handleCustomColorChange}
+                                    />
+                                    <input
+                                        type="text"
+                                        value={selectedColor}
+                                        onChange={(e) => {
+                                            const color = e.target.value;
+                                            if (/^#[0-9A-Fa-f]{6}$/.test(color)) {
+                                                setSelectedColor(color);
+                                                updateSession({ selectedColor: color });
+                                            }
+                                        }}
+                                        placeholder="#000000"
+                                    />
+                                    <div
+                                        className="custom-color-preview"
+                                        style={{ backgroundColor: selectedColor }}
+                                    />
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     {/* Continue Button */}
