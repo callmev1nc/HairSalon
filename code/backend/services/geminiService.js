@@ -16,6 +16,7 @@ function getAI() {
  * @param {string} params.hairstyleImage - Base64 encoded hairstyle PNG
  * @param {string} params.hairstyleName - Name of the hairstyle
  * @param {string} params.hairColor - Desired hair color (hex code)
+ * @param {string} params.customDescription - Custom user instructions (optional)
  * @returns {Promise<{success: boolean, imageData?: string, error?: string}>}
  */
 async function generateHairstylePreview({
@@ -23,6 +24,7 @@ async function generateHairstylePreview({
   hairstyleImage,
   hairstyleName,
   hairColor,
+  customDescription,
 }) {
   const client = getAI();
 
@@ -68,7 +70,7 @@ async function generateHairstylePreview({
 
 Instructions:
 - Apply the "${hairstyleName}" hairstyle shown in the reference image
-- Change the hair color to ${colorName} (${hairColor})
+${customDescription ? `- ${customDescription}\n` : ''}- Change the hair color to ${colorName} (${hairColor})
 - Make the result look photorealistic and natural
 - Preserve the person's face, skin tone, and all facial features exactly
 - Blend the hairstyle naturally with the person's head shape

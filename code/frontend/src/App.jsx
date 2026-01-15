@@ -16,6 +16,7 @@ function App() {
     capturedPhoto: null,
     selectedStyle: null,
     selectedColor: "#1C1C1C",
+    customDescription: null,
     generatedPreview: null,
     landmarks: null,
   });

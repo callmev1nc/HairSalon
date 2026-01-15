@@ -114,6 +114,7 @@ function PreviewPage({ session, updateSession }) {
             styleId: session.selectedStyle.styleId,
             hairColor: session.selectedColor,
             customerId: session.customerId,
+            customDescription: session.customDescription || '',
           }),
         });
 

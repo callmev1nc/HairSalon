@@ -8,10 +8,15 @@ const fs = require('fs');
 // POST generate hairstyle preview using Gemini
 router.post('/preview', async (req, res) => {
     try {
-        const { customerPhoto, styleId, hairColor, customerId } = req.body;
+        const { customerPhoto, styleId, hairColor, customerId, customDescription } = req.body;
 
         if (!customerPhoto || !styleId) {
             return res.status(400).json({ error: 'Missing customerPhoto or styleId' });
+        }
+
+        // Validate custom description length
+        if (customDescription && customDescription.length > 500) {
+            return res.status(400).json({ error: 'Custom description must be 500 characters or less' });
         }
 
         // Get hairstyle info
@@ -33,7 +38,8 @@ router.post('/preview', async (req, res) => {
             customerPhoto,
             hairstyleImage,
             hairstyleName: hairstyle.name,
-            hairColor: hairColor || '#000000'
+            hairColor: hairColor || '#000000',
+            customDescription: customDescription || ''
         });
 
         if (!result.success) {

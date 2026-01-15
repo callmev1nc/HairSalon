@@ -211,6 +211,42 @@ function StylesPage({ session, updateSession }) {
                         )}
                     </div>
 
+                    {/* Custom Description Section */}
+                    <div className="description-section-card" style={{ maxWidth: 800, margin: '24px auto' }}>
+                        <div className="description-header">
+                            <h3>✏️ Custom Instructions (Optional)</h3>
+                            <div className="description-hint">
+                                Add specific requests for your hairstyle
+                            </div>
+                        </div>
+
+                        <textarea
+                            className="description-textarea"
+                            placeholder="E.g., Make it wavier, add more volume on top, side swept bangs, make it look more natural, etc."
+                            value={session.customDescription || ''}
+                            onChange={(e) => {
+                                const description = e.target.value;
+                                updateSession({ customDescription: description });
+                            }}
+                            rows={3}
+                            maxLength={500}
+                        />
+
+                        <div className="description-footer">
+                            <span className="char-count">
+                                {(session.customDescription || '').length} / 500 characters
+                            </span>
+                            {session.customDescription && (
+                                <button
+                                    className="clear-btn"
+                                    onClick={() => updateSession({ customDescription: '' })}
+                                >
+                                    Clear
+                                </button>
+                            )}
+                        </div>
+                    </div>
+
                     {/* Continue Button */}
                     <div className="flex justify-center mt-xl">
                         <button
