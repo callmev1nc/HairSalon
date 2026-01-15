@@ -10,7 +10,20 @@ router.post('/preview', async (req, res) => {
     try {
         const { customerPhoto, styleId, hairColor, customerId, customDescription } = req.body;
 
+        console.log("📸 Backend received:", {
+            hasPhoto: !!customerPhoto,
+            photoLength: customerPhoto?.length,
+            styleId,
+            hairColor,
+            customerId,
+            hasCustomDescription: !!customDescription
+        });
+
         if (!customerPhoto || !styleId) {
+            console.error("❌ Backend validation failed:", {
+                hasPhoto: !!customerPhoto,
+                hasStyleId: !!styleId
+            });
             return res.status(400).json({ error: 'Missing customerPhoto or styleId' });
         }
 

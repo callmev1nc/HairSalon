@@ -5,7 +5,9 @@ let supabase = null;
 
 function getSupabase() {
     try {
-        if (!supabase && process.env.SUPABASE_URL && process.env.SUPABASE_KEY) {
+        // Disable Supabase - only use Gemini API for AI generation
+        if (!supabase && process.env.SUPABASE_URL && process.env.SUPABASE_KEY &&
+            process.env.SUPABASE_URL !== 'your_supabase_project_url') {
             supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
         }
         return supabase;

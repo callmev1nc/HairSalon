@@ -43,6 +43,14 @@ router.get('/:id', (req, res) => {
 router.post('/', (req, res) => {
     try {
         const { gender, faceId } = req.body;
+
+        // Validate gender
+        if (gender && !['male', 'female'].includes(gender)) {
+            return res.status(400).json({
+                error: 'Invalid gender. Must be either "male" or "female"'
+            });
+        }
+
         const customerId = generateId();
 
         customerOps.create({

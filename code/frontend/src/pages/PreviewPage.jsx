@@ -22,7 +22,20 @@ function PreviewPage({ session, updateSession }) {
     }
 
     const canvas = canvasRef.current;
+    if (!canvas) {
+      console.error("Canvas ref is null");
+      setPreviewImage(session.capturedPhoto);
+      setError("Could not generate preview");
+      return;
+    }
+
     const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      console.error("Could not get canvas context");
+      setPreviewImage(session.capturedPhoto);
+      setError("Could not generate preview");
+      return;
+    }
     const img = new Image();
     img.src = session.capturedPhoto;
 
@@ -99,6 +112,15 @@ function PreviewPage({ session, updateSession }) {
   // Generate preview using Gemini API
   useEffect(() => {
     async function generatePreview() {
+      console.log("🔍 Debug - Session data:", {
+        hasPhoto: !!session.capturedPhoto,
+        photoLength: session.capturedPhoto?.length,
+        hasStyle: !!session.selectedStyle,
+        style: session.selectedStyle,
+        hasColor: !!session.selectedColor,
+        color: session.selectedColor
+      });
+
       if (!session.capturedPhoto || !session.selectedStyle) {
         setError("Missing photo or style selection");
         setIsLoading(false);
@@ -184,6 +206,8 @@ function PreviewPage({ session, updateSession }) {
 
   // Get color name
   const getColorName = (hex) => {
+    if (!hex) return "Unknown";
+
     const colors = {
       "#1C1C1C": "Natural Black",
       "#3D2314": "Dark Brown",
@@ -297,7 +321,7 @@ function PreviewPage({ session, updateSession }) {
               <h2>Selected Style</h2>
               <div className="preview-detail">
                 <span>Hairstyle</span>
-                <strong>{session.selectedStyle?.name}</strong>
+                <strong>{session.selectedStyle?.name || "Unknown"}</strong>
               </div>
               <div className="preview-detail">
                 <span>Hair Color</span>
@@ -317,8 +341,10 @@ function PreviewPage({ session, updateSession }) {
               <div className="preview-detail">
                 <span>Face Shape</span>
                 <strong>
-                  {session.faceShape?.charAt(0).toUpperCase() +
-                    session.faceShape?.slice(1)}
+                  {session.faceShape
+                    ? session.faceShape.charAt(0).toUpperCase() +
+                      session.faceShape.slice(1)
+                    : "Not detected"}
                 </strong>
               </div>
             </div>

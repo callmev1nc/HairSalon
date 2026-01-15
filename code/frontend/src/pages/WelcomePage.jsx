@@ -55,13 +55,6 @@ function WelcomePage({ session, updateSession }) {
                         <div className="gender-icon">👩</div>
                         <div className="gender-label">Female</div>
                     </button>
-                    <button
-                        className={`gender-option ${selectedGender === 'other' ? 'selected' : ''}`}
-                        onClick={() => handleGenderSelect('other')}
-                    >
-                        <div className="gender-icon">🧑</div>
-                        <div className="gender-label">Other</div>
-                    </button>
                 </div>
 
                 <button

@@ -28,7 +28,7 @@ function initDatabase() {
     CREATE TABLE IF NOT EXISTS customers (
       customerId TEXT PRIMARY KEY,
       faceId TEXT,
-      gender TEXT CHECK(gender IN ('male', 'female', 'other')),
+      gender TEXT CHECK(gender IN ('male', 'female')),
       favoriteStyles TEXT DEFAULT '[]',
       blockedStyles TEXT DEFAULT '[]',
       createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
