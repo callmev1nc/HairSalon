@@ -163,13 +163,21 @@ function PreviewPage({ session, updateSession }) {
           setError(
             "Offline mode: Using local preview (AI generation unavailable)",
           );
-          await renderLocalOverlay();
+          // Wait for canvas to be mounted before rendering
+          setTimeout(async () => {
+            await renderLocalOverlay();
+            setIsLoading(false);
+          }, 100);
+          return; // Don't call setIsLoading again
         } else {
           setError(err.message);
           setPreviewImage(session.capturedPhoto);
         }
       } finally {
-        setIsLoading(false);
+        // Only set loading to false if we haven't already deferred it
+        if (!session.landmarks) {
+          setIsLoading(false);
+        }
       }
     }
 

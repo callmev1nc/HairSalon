@@ -1,4 +1,4 @@
-const { GoogleGenAI } = require("@google/genai");
+ const { GoogleGenAI } = require("@google/genai");
 
 let ai = null;
 
