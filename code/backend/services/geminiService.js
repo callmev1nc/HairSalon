@@ -147,8 +147,7 @@ Generate only the final image, no text.`,
       error: errorMessage,
     };
   }
-}
-
+ 
 /**
  * Convert hex color to readable color name
  */

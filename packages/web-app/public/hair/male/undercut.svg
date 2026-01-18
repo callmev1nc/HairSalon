@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5dcc3"/>
+      <stop offset="100%" style="stop-color:#e8c4a8"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a3728"/>
+      <stop offset="50%" style="stop-color:#3d2b1f"/>
+      <stop offset="100%" style="stop-color:#2c1f16"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+  <ellipse cx="100" cy="130" rx="42" ry="50" fill="url(#skinGrad)"/>
+  <rect x="88" y="165" width="24" height="25" fill="url(#skinGrad)"/>
+
+  <!-- Undercut: Disconnected sides -->
+  <ellipse cx="58" cy="115" rx="12" ry="25" fill="url(#hairGrad)" opacity="0.25"/>
+  <ellipse cx="142" cy="115" rx="12" ry="25" fill="url(#hairGrad)" opacity="0.25"/>
+  <ellipse cx="100" cy="70" rx="55" ry="40" fill="url(#hairGrad)"/>
+  <path d="M 55 75 Q 70 60 85 65 Q 95 55 100 60 Q 105 55 115 65 Q 130 60 145 75" fill="url(#hairGrad)" opacity="0.95"/>
+  <line x1="55" y1="95" x2="50" y2="130" stroke="#e8c4a8" stroke-width="2"/>
+  <line x1="145" y1="95" x2="150" y2="130" stroke="#e8c4a8" stroke-width="2"/>
+</svg>

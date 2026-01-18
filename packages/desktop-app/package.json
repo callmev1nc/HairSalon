@@ -1,0 +1,31 @@
+{
+  "name": "@hairsalon/desktop-app",
+  "version": "1.0.0",
+  "description": "HairSalon Desktop Application",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "nodemon backend/server.js",
+    "dev:frontend": "cd ../shared-frontend && npm run dev",
+    "build": "cd ../shared-frontend && npm run build",
+    "start": "electron main.js",
+    "package": "electron-builder"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@supabase/supabase-js": "^2.47.0",
+    "@hairsalon/shared-frontend": "workspace:*",
+    "better-sqlite3": "^11.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "nodemon": "^3.1.7"
+  }
+}

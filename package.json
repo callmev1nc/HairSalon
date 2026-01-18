@@ -1,0 +1,28 @@
+{
+  "name": "hairsalon-monorepo",
+  "version": "1.0.0",
+  "description": "Hair Salon Smart Visualization - Desktop & Web App",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:desktop\" \"npm run dev:web\"",
+    "dev:desktop": "cd packages/desktop-app && npm run dev",
+    "dev:web": "cd packages/web-app && npm run dev",
+    "build": "npm run build:shared && npm run build:desktop && npm run build:web",
+    "build:shared": "cd packages/shared-frontend && npm run build",
+    "build:desktop": "cd packages/desktop-app && npm run build",
+    "build:web": "cd packages/web-app && npm run build",
+    "deploy:web": "cd packages/web-app && vercel --prod"
+  },
+  "keywords": [
+    "hair-salon",
+    "ai",
+    "gemini",
+    "electron",
+    "vercel"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

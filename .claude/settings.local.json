@@ -5,7 +5,8 @@
       "Bash(npm install)",
       "Bash(npm run dev:*)",
       "Bash(node:*)",
-      "Bash(dir:*)"
+      "Bash(dir:*)",
+      "Bash(powershell:*)"
     ]
   }
 }

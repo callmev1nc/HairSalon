@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5dcc3"/>
+      <stop offset="100%" style="stop-color:#e8c4a8"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a3728"/>
+      <stop offset="50%" style="stop-color:#3d2b1f"/>
+      <stop offset="100%" style="stop-color:#2c1f16"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+  <ellipse cx="100" cy="130" rx="42" ry="50" fill="url(#skinGrad)"/>
+  <rect x="88" y="165" width="24" height="25" fill="url(#skinGrad)"/>
+
+  <!-- Side Bangs: Swept to one side -->
+  <ellipse cx="100" cy="90" rx="88" ry="108" fill="url(#hairGrad)" opacity="0.86"/>
+  <path d="M 40 80 L 35 145" stroke="url(#hairGrad)" stroke-width="19" fill="url(#hairGrad)" opacity="0.88"/>
+  <path d="M 155 80 L 160 120" stroke="url(#hairGrad)" stroke-width="14" fill="url(#hairGrad)" opacity="0.88"/>
+  <path d="M 75 70 Q 65 90 55 125" stroke="url(#hairGrad)" stroke-width="20" fill="url(#hairGrad)" opacity="0.9"/>
+  <path d="M 90 67 Q 82 95 70 135" stroke="url(#hairGrad)" stroke-width="18" fill="url(#hairGrad)" opacity="0.9"/>
+  <ellipse cx="65" cy="95" rx="25" ry="42" fill="url(#hairGrad)" opacity="0.9"/>
+  <ellipse cx="100" cy="62" rx="60" ry="38" fill="url(#hairGrad)"/>
+</svg>
