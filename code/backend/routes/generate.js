@@ -1,30 +1,29 @@
 const express = require('express');
 const router = express.Router();
 const { generateHairstylePreview } = require('../services/geminiService');
-const { hairstyleOps, visitOps } = require('../services/database');
-const path = require('path');
-const fs = require('fs');
+const { visitOps } = require('../services/database');
 
 // POST generate hairstyle preview using Gemini
 router.post('/preview', async (req, res) => {
     try {
-        const { customerPhoto, styleId, hairColor, customerId, customDescription } = req.body;
+        const { customerPhoto, styleId, hairstyleName, hairColor, customerId, customDescription } = req.body;
 
         console.log("📸 Backend received:", {
             hasPhoto: !!customerPhoto,
             photoLength: customerPhoto?.length,
             styleId,
+            hairstyleName,
             hairColor,
             customerId,
             hasCustomDescription: !!customDescription
         });
 
-        if (!customerPhoto || !styleId) {
+        if (!customerPhoto || !hairstyleName) {
             console.error("❌ Backend validation failed:", {
                 hasPhoto: !!customerPhoto,
-                hasStyleId: !!styleId
+                hasHairstyleName: !!hairstyleName
             });
-            return res.status(400).json({ error: 'Missing customerPhoto or styleId' });
+            return res.status(400).json({ error: 'Missing customerPhoto or hairstyleName' });
         }
 
         // Validate custom description length
@@ -32,25 +31,11 @@ router.post('/preview', async (req, res) => {
             return res.status(400).json({ error: 'Custom description must be 500 characters or less' });
         }
 
-        // Get hairstyle info
-        const hairstyle = hairstyleOps.getById(styleId);
-        if (!hairstyle) {
-            return res.status(404).json({ error: 'Hairstyle not found' });
-        }
-
-        // Read hairstyle asset
-        const assetPath = path.join(__dirname, '../../', hairstyle.assetPath);
-        if (!fs.existsSync(assetPath)) {
-            return res.status(404).json({ error: 'Hairstyle asset not found' });
-        }
-
-        const hairstyleImage = fs.readFileSync(assetPath).toString('base64');
-
-        // Generate preview using Gemini
+        // Use hairstyle name directly - no need for reference image!
+        // Gemini 2.5 Flash can generate from text description
         const result = await generateHairstylePreview({
             customerPhoto,
-            hairstyleImage,
-            hairstyleName: hairstyle.name,
+            hairstyleName,
             hairColor: hairColor || '#000000',
             customDescription: customDescription || ''
         });
@@ -60,18 +45,22 @@ router.post('/preview', async (req, res) => {
         }
 
         // Save visit record if customer provided
-        if (customerId) {
-            visitOps.create({
-                customerId,
-                styleId,
-                hairColor,
-                confirmed: false
-            });
+        if (customerId && styleId) {
+            try {
+                visitOps.create({
+                    customerId,
+                    styleId,
+                    hairColor,
+                    confirmed: false
+                });
+            } catch (err) {
+                console.log('Visit record save failed (non-critical):', err.message);
+            }
         }
 
         res.json({
             previewImage: result.imageData,
-            hairstyleName: hairstyle.name,
+            hairstyleName,
             hairColor,
             generatedAt: new Date().toISOString()
         });

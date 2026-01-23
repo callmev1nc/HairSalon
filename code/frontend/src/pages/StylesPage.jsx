@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from '../hooks/useTranslation';
+import Icon from '../components/icons/Icon';
 
 // Hair color options
 const HAIR_COLORS = [
@@ -19,6 +21,7 @@ const HAIR_COLORS = [
 
 function StylesPage({ session, updateSession }) {
     const navigate = useNavigate();
+    const { t } = useTranslation();
     const [hairstyles, setHairstyles] = useState([]);
     const [recommendations, setRecommendations] = useState([]);
     const [selectedStyle, setSelectedStyle] = useState(session.selectedStyle);
@@ -26,14 +29,37 @@ function StylesPage({ session, updateSession }) {
     const [showCustomColorPicker, setShowCustomColorPicker] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
+    // Modal state for preview
+    const [showPreviewModal, setShowPreviewModal] = useState(false);
+    const [generatedPreview, setGeneratedPreview] = useState(null);
+    const [isGenerating, setIsGenerating] = useState(false);
+    const [generateError, setGenerateError] = useState(null);
+
     // Fetch hairstyles from API
     useEffect(() => {
         async function fetchHairstyles() {
             try {
                 // Get hairstyles by gender
                 const response = await fetch(`/api/hairstyles/gender/${session.gender || 'unisex'}`);
+
+                if (!response.ok) {
+                    throw new Error(`API request failed: ${response.status}`);
+                }
+
                 const styles = await response.json();
-                setHairstyles(styles);
+
+                // Ensure we got an array
+                if (!Array.isArray(styles)) {
+                    throw new Error('API did not return an array');
+                }
+
+                // Check if array is empty
+                if (styles.length === 0) {
+                    console.log('No hairstyles from API, using demo hairstyles');
+                    setHairstyles(getDemoHairstyles(session.gender));
+                } else {
+                    setHairstyles(styles);
+                }
 
                 // Get recommendations
                 if (session.faceShape) {
@@ -46,11 +72,18 @@ function StylesPage({ session, updateSession }) {
                             gender: session.gender
                         })
                     });
-                    const recs = await recResponse.json();
-                    setRecommendations(recs);
+
+                    if (recResponse.ok) {
+                        const recs = await recResponse.json();
+                        if (Array.isArray(recs) && recs.length > 0) {
+                            setRecommendations(recs);
+                        }
+                    } else {
+                        console.log('Recommendations failed, using all hairstyles');
+                    }
                 }
             } catch (error) {
-                console.log('Using demo hairstyles');
+                console.log('Error fetching hairstyles, using demo hairstyles:', error.message);
                 // Demo hairstyles for offline/development
                 setHairstyles(getDemoHairstyles(session.gender));
             } finally {
@@ -78,84 +111,141 @@ function StylesPage({ session, updateSession }) {
         updateSession({ selectedColor: color });
     };
 
-    const handleContinue = () => {
-        if (!selectedStyle) return;
-        navigate('/preview');
+    // Generate preview using Gemini API
+    const generatePreview = async () => {
+        if (!selectedStyle || !session.capturedPhoto) {
+            setGenerateError(t('selectHairstyleFirst'));
+            return;
+        }
+
+        setIsGenerating(true);
+        setGenerateError(null);
+
+        try {
+            const response = await fetch('/api/generate/preview', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    customerPhoto: session.capturedPhoto,
+                    styleId: selectedStyle.styleId,
+                    hairstyleName: selectedStyle.name,
+                    hairColor: selectedColor,
+                    customerId: session.customerId,
+                    customDescription: session.customDescription || '',
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.previewImage) {
+                setGeneratedPreview(data.previewImage);
+                setShowPreviewModal(true);
+            } else {
+                throw new Error(data.error || 'Failed to generate preview');
+            }
+        } catch (err) {
+            console.error('Preview generation error:', err);
+            setGenerateError(err.message || 'Failed to generate preview. Please try again.');
+        } finally {
+            setIsGenerating(false);
+        }
+    };
+
+    const closeModal = () => {
+        setShowPreviewModal(false);
+        setGenerateError(null);
     };
 
     // Display styles - prioritize recommendations
     const displayStyles = recommendations.length > 0 ? recommendations : hairstyles;
 
     return (
-        <div className="styles-page page">
+        <div className="styles-page page fade-in">
             <div className="page-title">
-                <h1>✨ Choose Your Style</h1>
-                <p>
+                <h1 style={{ fontFamily: 'var(--font-display)', marginBottom: 8 }}>{t('chooseYourStyle')}</h1>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>
                     {session.faceShape && (
-                        <>We found great styles for your <strong>{session.faceShape}</strong> face shape</>
+                        <>{t('recommendedForYou')} <strong style={{ color: 'var(--primary)' }}>{session.faceShape}</strong> {t('faceShape')}</>
                     )}
                 </p>
             </div>
 
             {isLoading ? (
                 <div className="flex justify-center items-center" style={{ minHeight: 300 }}>
-                    <div className="loading-spinner"></div>
+                    <div className="loading-spinner-premium"></div>
                 </div>
             ) : (
                 <>
                     {/* Recommendations section */}
                     {recommendations.length > 0 && (
-                        <div className="mb-lg">
-                            <h3 className="mb-md">🌟 Recommended for You</h3>
+                        <div className="mb-lg" style={{ textAlign: 'center', marginBottom: 32 }}>
+                            <h3 className="recommendation-badge" style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 8,
+                                padding: '12px 24px',
+                                background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%)',
+                                border: '1px solid rgba(212, 175, 55, 0.3)',
+                                borderRadius: 24,
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: 'var(--gold-dark)',
+                                fontFamily: 'var(--font-display)'
+                            }}>
+                                <Icon name="sparkle" size={20} color="var(--gold-dark)" /> {t('recommendedForYou')}
+                            </h3>
                         </div>
                     )}
 
-                    {/* Hairstyles Grid */}
-                    <div className="styles-grid">
+                    {/* Hairstyles Grid - Premium */}
+                    <div className="hairstyles-grid hairstyles-grid-premium">
                         {displayStyles.map((style) => (
                             <div
                                 key={style.styleId}
-                                className={`style-card ${selectedStyle?.styleId === style.styleId ? 'selected' : ''}`}
+                                className={`hairstyle-option hairstyle-card-premium ${selectedStyle?.styleId === style.styleId ? 'selected' : ''}`}
                                 onClick={() => handleStyleSelect(style)}
                             >
-                                <img
-                                    src={style.assetPath || `/assets/hair/placeholder.png`}
-                                    alt={style.name}
-                                    className="style-image"
-                                    onError={(e) => {
-                                        e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%231a1a2e" width="100" height="100"/><text x="50" y="55" text-anchor="middle" fill="%236366f1" font-size="40">💇</text></svg>';
-                                    }}
-                                />
-                                <div className="style-info">
-                                    <div className="style-name">{style.name}</div>
-                                    <div className="style-tags">
-                                        {style.reasons?.map((reason, i) => (
-                                            <span key={i} className="style-tag">{reason}</span>
-                                        ))}
-                                        {style.compatibleFaceShapes?.includes(session.faceShape) && (
-                                            <span className="style-tag">✓ Perfect fit</span>
-                                        )}
-                                    </div>
+                                <div className="hairstyle-icon hairstyle-icon-premium">
+                                    <Icon name={session.gender === 'female' ? 'haircutFemale' : session.gender === 'male' ? 'haircutMale' : 'user'} size={48} color="var(--primary)" />
                                 </div>
+                                <div className="hairstyle-name hairstyle-name-premium">{style.name}</div>
+                                {style.reasons?.length > 0 && (
+                                    <div className="hairstyle-recommendation" style={{
+                                        fontSize: '0.8rem',
+                                        color: 'var(--gold-dark)',
+                                        fontWeight: 600,
+                                        marginTop: 4,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 4,
+                                        justifyContent: 'center'
+                                    }}>
+                                        <Icon name="checkmark" size={12} color="var(--gold-dark)" /> Recommended
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
 
                     {/* Color Selection - Professional Card Design */}
-                    <div className="color-section-card">
+                    <div className="color-section-card card-premium" style={{ marginTop: 48 }}>
                         {/* Header with current selection */}
                         <div className="color-header">
-                            <h3>🎨 Hair Color</h3>
+                            <h3 style={{ fontFamily: 'var(--font-display)' }}>{t('hairColor')}</h3>
                             <div className="current-color-display">
                                 <div
                                     className="color-preview-large"
                                     style={{ backgroundColor: selectedColor }}
                                 />
                                 <div className="color-info">
-                                    <div className="color-name">
+                                    <div className="color-name" style={{ fontWeight: 600 }}>
                                         {HAIR_COLORS.find(c => c.hex === selectedColor)?.name || 'Custom'}
                                     </div>
-                                    <div className="color-hex">{selectedColor.toUpperCase()}</div>
+                                    <div className="color-hex" style={{ color: 'var(--primary)' }}>{selectedColor.toUpperCase()}</div>
                                 </div>
                             </div>
                         </div>
@@ -177,7 +267,7 @@ function StylesPage({ session, updateSession }) {
                                 onClick={() => setShowCustomColorPicker(!showCustomColorPicker)}
                                 title="Custom Color"
                             >
-                                ✨
+                                <Icon name="sparkle" size={20} color="var(--text-secondary)" />
                             </button>
                         </div>
 
@@ -212,16 +302,16 @@ function StylesPage({ session, updateSession }) {
                     </div>
 
                     {/* Custom Description Section */}
-                    <div className="description-section-card" style={{ maxWidth: 800, margin: '24px auto' }}>
+                    <div className="description-section-card card-premium" style={{ maxWidth: 800, margin: '32px auto' }}>
                         <div className="description-header">
-                            <h3>✏️ Custom Instructions (Optional)</h3>
-                            <div className="description-hint">
-                                Add specific requests for your hairstyle
+                            <h3 style={{ fontFamily: 'var(--font-display)', color: 'var(--primary-dark)' }}>{t('customInstructions')}</h3>
+                            <div className="description-hint" style={{ color: 'var(--text-muted)' }}>
+                                {t('customInstructionsHint')}
                             </div>
                         </div>
 
                         <textarea
-                            className="description-textarea"
+                            className="description-textarea input-premium"
                             placeholder="E.g., Make it wavier, add more volume on top, side swept bangs, make it look more natural, etc."
                             value={session.customDescription || ''}
                             onChange={(e) => {
@@ -233,7 +323,7 @@ function StylesPage({ session, updateSession }) {
                         />
 
                         <div className="description-footer">
-                            <span className="char-count">
+                            <span className="char-count" style={{ color: 'var(--text-muted)' }}>
                                 {(session.customDescription || '').length} / 500 characters
                             </span>
                             {session.customDescription && (
@@ -247,17 +337,124 @@ function StylesPage({ session, updateSession }) {
                         </div>
                     </div>
 
-                    {/* Continue Button */}
-                    <div className="flex justify-center mt-xl">
+                    {/* Generate Preview Button */}
+                    <div className="flex justify-center mt-xl" style={{ marginTop: 48 }}>
                         <button
-                            className="btn btn-primary btn-large"
-                            disabled={!selectedStyle}
-                            onClick={handleContinue}
+                            className="btn btn-premium btn-premium-primary btn-large"
+                            disabled={!selectedStyle || isGenerating}
+                            onClick={generatePreview}
+                            style={{ fontSize: '1.1rem', padding: '20px 48px' }}
                         >
-                            Generate Preview with AI ✨
+                            {isGenerating ? t('generating') : t('generatePreview')}
                         </button>
                     </div>
+
+                    {/* Error Message */}
+                    {generateError && (
+                        <div className="card" style={{
+                            marginTop: 24,
+                            background: 'rgba(239, 68, 68, 0.1)',
+                            borderColor: '#ef4444',
+                            maxWidth: 600,
+                            marginLeft: 'auto',
+                            marginRight: 'auto',
+                            borderRadius: 16,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: 8
+                        }}>
+                            <Icon name="warning" size={20} color="#ef4444" /> <p style={{ color: '#ef4444', textAlign: 'center', fontSize: '1rem' }}>{generateError}</p>
+                        </div>
+                    )}
                 </>
+            )}
+
+            {/* Preview Modal */}
+            {showPreviewModal && generatedPreview && (
+                <div className="preview-modal-overlay" onClick={closeModal}>
+                    <div className="preview-modal-content card-premium" onClick={e => e.stopPropagation()} style={{ maxWidth: '900px' }}>
+                        <button className="modal-close-btn" onClick={closeModal} style={{
+                            position: 'absolute',
+                            top: 16,
+                            right: 16,
+                            background: 'rgba(0, 0, 0, 0.6)',
+                            border: 'none',
+                            borderRadius: '50%',
+                            width: 40,
+                            height: 40,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            transition: 'all 0.2s ease',
+                            zIndex: 10
+                        }}>
+                            <Icon name="close" size={20} color="white" />
+                        </button>
+
+                        {/* Before/After Comparison */}
+                        <div className="comparison-container" style={{ display: 'flex', gap: 0 }}>
+                            <div className="comparison-side before" style={{ flex: 1 }}>
+                                <div className="comparison-label" style={{
+                                    position: 'absolute',
+                                    top: 12,
+                                    left: '50%',
+                                    transform: 'translateX(-50%)',
+                                    background: 'rgba(0, 0, 0, 0.7)',
+                                    color: 'white',
+                                    padding: '6px 16px',
+                                    borderRadius: 16,
+                                    fontSize: '0.9rem',
+                                    fontWeight: 600,
+                                    zIndex: 5,
+                                    pointerEvents: 'none'
+                                }}>{t('before')}</div>
+                                <img
+                                    src={session.capturedPhoto}
+                                    alt="Original photo"
+                                    className="comparison-image"
+                                    style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 16 }}
+                                />
+                            </div>
+                            <div className="comparison-divider" style={{ width: 2, background: 'linear-gradient(to bottom, transparent, var(--primary) 20%, var(--primary) 80%, transparent)', margin: '0 16px' }}></div>
+                            <div className="comparison-side after" style={{ flex: 1 }}>
+                                <div className="comparison-label" style={{
+                                    position: 'absolute',
+                                    top: 12,
+                                    left: '50%',
+                                    transform: 'translateX(-50%)',
+                                    background: 'rgba(183, 110, 121, 0.9)',
+                                    color: 'white',
+                                    padding: '6px 16px',
+                                    borderRadius: 16,
+                                    fontSize: '0.9rem',
+                                    fontWeight: 600,
+                                    zIndex: 5,
+                                    pointerEvents: 'none'
+                                }}>{t('after')}</div>
+                                <img
+                                    src={generatedPreview}
+                                    alt="AI Generated Preview"
+                                    className="comparison-image"
+                                    style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 16 }}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="modal-actions" style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
+                            <button className="btn btn-premium btn-premium-primary" style={{ minWidth: 180 }} onClick={() => {
+                                closeModal();
+                                navigate('/rating');
+                            }}>
+                                {t('confirmThisStyle')}
+                            </button>
+                            <button className="btn btn-premium btn-premium-secondary" style={{ minWidth: 180 }} onClick={closeModal}>
+                                {t('tryDifferentStyle')}
+                            </button>
+                        </div>
+                    </div>
+                </div>
             )}
         </div>
     );
@@ -266,23 +463,23 @@ function StylesPage({ session, updateSession }) {
 // Demo hairstyles for development/offline mode
 function getDemoHairstyles(gender) {
     const maleStyles = [
-        { styleId: 'M01', name: 'Classic Fade', genderType: 'male', compatibleFaceShapes: ['oval', 'square'], assetPath: '/assets/hair/male/fade.png' },
-        { styleId: 'M02', name: 'Undercut', genderType: 'male', compatibleFaceShapes: ['oval', 'heart'], assetPath: '/assets/hair/male/undercut.png' },
-        { styleId: 'M03', name: 'Pompadour', genderType: 'male', compatibleFaceShapes: ['round', 'oval'], assetPath: '/assets/hair/male/pompadour.png' },
-        { styleId: 'M04', name: 'Crew Cut', genderType: 'male', compatibleFaceShapes: ['oval', 'square'], assetPath: '/assets/hair/male/crew.png' },
-        { styleId: 'M05', name: 'Textured Quiff', genderType: 'male', compatibleFaceShapes: ['round', 'diamond'], assetPath: '/assets/hair/male/quiff.png' },
+        { styleId: 'M01', name: 'Classic Fade', genderType: 'male', compatibleFaceShapes: ['oval', 'square'], assetPath: '/assets/hair/male/fade.svg' },
+        { styleId: 'M02', name: 'Undercut', genderType: 'male', compatibleFaceShapes: ['oval', 'heart'], assetPath: '/assets/hair/male/undercut.svg' },
+        { styleId: 'M03', name: 'Pompadour', genderType: 'male', compatibleFaceShapes: ['round', 'oval'], assetPath: '/assets/hair/male/pompadour.svg' },
+        { styleId: 'M04', name: 'Crew Cut', genderType: 'male', compatibleFaceShapes: ['oval', 'square'], assetPath: '/assets/hair/male/crew.svg' },
+        { styleId: 'M05', name: 'Textured Quiff', genderType: 'male', compatibleFaceShapes: ['round', 'diamond'], assetPath: '/assets/hair/male/quiff.svg' },
     ];
 
     const femaleStyles = [
-        { styleId: 'F01', name: 'Long Layers', genderType: 'female', compatibleFaceShapes: ['round', 'oval'], assetPath: '/assets/hair/female/layers.png' },
-        { styleId: 'F02', name: 'Bob Cut', genderType: 'female', compatibleFaceShapes: ['oval', 'heart'], assetPath: '/assets/hair/female/bob.png' },
-        { styleId: 'F03', name: 'Pixie', genderType: 'female', compatibleFaceShapes: ['oval', 'heart'], assetPath: '/assets/hair/female/pixie.png' },
-        { styleId: 'F04', name: 'Beach Waves', genderType: 'female', compatibleFaceShapes: ['round', 'square'], assetPath: '/assets/hair/female/waves.png' },
-        { styleId: 'F05', name: 'Sleek Straight', genderType: 'female', compatibleFaceShapes: ['oval', 'diamond'], assetPath: '/assets/hair/female/straight.png' },
+        { styleId: 'F01', name: 'Long Layers', genderType: 'female', compatibleFaceShapes: ['round', 'oval'], assetPath: '/assets/hair/female/layers.svg' },
+        { styleId: 'F02', name: 'Bob Cut', genderType: 'female', compatibleFaceShapes: ['oval', 'heart'], assetPath: '/assets/hair/female/bob.svg' },
+        { styleId: 'F03', name: 'Pixie', genderType: 'female', compatibleFaceShapes: ['oval', 'heart'], assetPath: '/assets/hair/female/pixie.svg' },
+        { styleId: 'F04', name: 'Beach Waves', genderType: 'female', compatibleFaceShapes: ['round', 'square'], assetPath: '/assets/hair/female/waves.svg' },
+        { styleId: 'F05', name: 'Sleek Straight', genderType: 'female', compatibleFaceShapes: ['oval', 'diamond'], assetPath: '/assets/hair/female/straight.svg' },
     ];
 
     const unisexStyles = [
-        { styleId: 'U01', name: 'Textured Crop', genderType: 'unisex', compatibleFaceShapes: ['oval', 'square', 'round'], assetPath: '/assets/hair/unisex/crop.png' },
+        { styleId: 'U01', name: 'Textured Crop', genderType: 'unisex', compatibleFaceShapes: ['oval', 'square', 'round'], assetPath: '/assets/hair/unisex/crop.svg' },
     ];
 
     if (gender === 'male') return [...maleStyles, ...unisexStyles];

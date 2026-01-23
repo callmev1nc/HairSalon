@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5dcc3"/>
+      <stop offset="100%" style="stop-color:#e8c4a8"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a3728"/>
+      <stop offset="50%" style="stop-color:#3d2b1f"/>
+      <stop offset="100%" style="stop-color:#2c1f16"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+  <ellipse cx="100" cy="130" rx="42" ry="50" fill="url(#skinGrad)"/>
+  <rect x="88" y="165" width="24" height="25" fill="url(#skinGrad)"/>
+
+  <!-- Pompadour: High volume on top -->
+  <ellipse cx="100" cy="85" rx="70" ry="55" fill="url(#hairGrad)" opacity="0.9"/>
+  <ellipse cx="100" cy="55" rx="45" ry="35" fill="url(#hairGrad)"/>
+  <path d="M 60 80 Q 80 50 100 45 Q 120 50 140 80" fill="url(#hairGrad)" stroke="#2c1f16" stroke-width="2" opacity="0.8"/>
+  <ellipse cx="70" cy="120" rx="18" ry="35" fill="url(#hairGrad)" opacity="0.6"/>
+  <ellipse cx="130" cy="120" rx="18" ry="35" fill="url(#hairGrad)" opacity="0.6"/>
+</svg>

@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "../hooks/useTranslation";
+import Icon from "../components/icons/Icon";
 
 // Face shape detection based on MediaPipe landmarks
 function detectFaceShape(landmarks) {
@@ -42,16 +44,9 @@ function detectFaceShape(landmarks) {
   return "oval"; // Default
 }
 
-const FACE_SHAPE_ICONS = {
-  round: "🔵",
-  oval: "🥚",
-  square: "🟦",
-  heart: "💜",
-  diamond: "💎",
-};
-
 function CameraPage({ session, updateSession }) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -95,9 +90,7 @@ function CameraPage({ session, updateSession }) {
       } catch (error) {
         console.error("Camera error:", error);
         if (mounted) {
-          setCameraError(
-            "Unable to access camera. Please grant permission and try again.",
-          );
+          setCameraError(t('cameraError'));
           setIsLoading(false);
         }
       }
@@ -206,25 +199,31 @@ function CameraPage({ session, updateSession }) {
   };
 
   return (
-    <div className="camera-page page">
+    <div className="camera-page page fade-in">
       <div className="page-title">
-        <h1>📷 Capture Your Photo</h1>
-        <p>Position your face in the frame for best results</p>
+        <h1 style={{ fontFamily: 'var(--font-display)' }}>{t('capturePhoto')}</h1>
+        <p style={{ color: 'var(--text-secondary)' }}>{t('positionFace')}</p>
       </div>
 
       <div className="camera-layout">
         <div className="camera-main">
-          <div className="camera-container">
+          <div className="camera-container camera-container-premium">
+            {faceDetected && (
+              <div className="face-detection-overlay"></div>
+            )}
+
             {isLoading && (
               <div className="camera-overlay">
-                <div className="loading-spinner"></div>
-                <p>Initializing camera...</p>
+                <div className="loading-spinner-premium"></div>
+                <p style={{ color: 'var(--text-secondary)', marginTop: 16 }}>{t('initializingCamera')}</p>
               </div>
             )}
 
             {cameraError && (
               <div className="camera-overlay">
-                <p style={{ color: "#ef4444" }}>⚠️ {cameraError}</p>
+                <p style={{ color: "#ef4444", fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                  <Icon name="warning" size={20} color="#ef4444" /> {cameraError}
+                </p>
               </div>
             )}
 
@@ -240,59 +239,63 @@ function CameraPage({ session, updateSession }) {
               <div
                 style={{
                   position: "absolute",
-                  top: 16,
-                  right: 16,
-                  background: "rgba(20, 184, 166, 0.9)",
-                  padding: "8px 16px",
-                  borderRadius: 8,
+                  top: 20,
+                  right: 20,
+                  background: "linear-gradient(135deg, rgba(141, 163, 153, 0.95) 0%, rgba(141, 163, 153, 0.85) 100%)",
+                  backdropFilter: 'blur(10px)',
+                  padding: "10px 20px",
+                  borderRadius: 20,
                   color: "white",
-                  fontWeight: 500,
+                  fontWeight: 600,
+                  fontFamily: 'var(--font-body)',
+                  boxShadow: '0 4px 16px rgba(141, 163, 153, 0.3)',
                 }}
               >
-                ✓ Face Detected
+                {t('faceDetected')}
               </div>
             )}
           </div>
 
           <button
-            className="btn btn-primary btn-large"
+            className="capture-button-premium"
             onClick={capturePhoto}
             disabled={isLoading || cameraError}
+            style={{ marginTop: 32 }}
           >
-            📸 Capture Photo
+            {t('captureButton')}
           </button>
         </div>
 
         <div className="camera-sidebar">
-          <div className="info-card">
-            <h3>🎯 Face Shape</h3>
+          <div className="info-card card-premium">
+            <h3 style={{ fontFamily: 'var(--font-display)', color: 'var(--primary-dark)' }}>{t('faceShape')}</h3>
             {faceShape ? (
               <div className="face-shape-display">
                 <div className="face-shape-icon">
-                  {FACE_SHAPE_ICONS[faceShape]}
+                  <Icon name={faceShape} size={64} color="var(--primary)" />
                 </div>
-                <div className="face-shape-name">
+                <div className="face-shape-name" style={{ color: 'var(--primary)' }}>
                   {faceShape.charAt(0).toUpperCase() + faceShape.slice(1)}
                 </div>
-                <p className="text-muted mt-sm">
-                  Detected from your facial features
+                <p className="text-muted mt-sm" style={{ color: 'var(--text-muted)' }}>
+                  {t('detectedFromFeatures')}
                 </p>
               </div>
             ) : (
               <div className="face-shape-display">
-                <div className="face-shape-icon">👤</div>
-                <p className="text-muted">Position your face in the frame</p>
+                <div className="face-shape-icon"><Icon name="user" size={64} color="var(--text-muted)" /></div>
+                <p className="text-muted" style={{ color: 'var(--text-muted)' }}>{t('positionFace')}</p>
               </div>
             )}
           </div>
 
-          <div className="info-card">
-            <h3>💡 Tips</h3>
-            <ul style={{ color: "var(--text-secondary)", paddingLeft: 20 }}>
-              <li>Face the camera directly</li>
-              <li>Ensure good lighting</li>
-              <li>Keep hair away from face</li>
-              <li>Neutral expression works best</li>
+          <div className="info-card card-premium">
+            <h3 style={{ fontFamily: 'var(--font-display)', color: 'var(--primary-dark)' }}>{t('tips')}</h3>
+            <ul style={{ color: "var(--text-secondary)", paddingLeft: 24, lineHeight: 1.8 }}>
+              <li>{t('tip2')}</li>
+              <li>{t('tip1')}</li>
+              <li>{t('tip4')}</li>
+              <li>{t('tip3')}</li>
             </ul>
           </div>
         </div>

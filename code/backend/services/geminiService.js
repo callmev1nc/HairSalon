@@ -13,7 +13,6 @@ function getAI() {
  * Generate a photorealistic hairstyle preview using Gemini 2.5 Flash Image
  * @param {Object} params
  * @param {string} params.customerPhoto - Base64 encoded customer photo
- * @param {string} params.hairstyleImage - Base64 encoded hairstyle PNG
  * @param {string} params.hairstyleName - Name of the hairstyle
  * @param {string} params.hairColor - Desired hair color (hex code)
  * @param {string} params.customDescription - Custom user instructions (optional)
@@ -21,7 +20,6 @@ function getAI() {
  */
 async function generateHairstylePreview({
   customerPhoto,
-  hairstyleImage,
   hairstyleName,
   hairColor,
   customDescription,
@@ -45,39 +43,26 @@ async function generateHairstylePreview({
       ""
     );
 
-    // Strip data URL prefix from hairstyleImage if present
-    const hairstyleImageBase64 = hairstyleImage.replace(
-      /^data:image\/\w+;base64,/,
-      ""
-    );
-
     // Log for debugging
     console.log("Customer photo base64 length:", customerPhotoBase64.length);
-    console.log(
-      "Customer photo starts with:",
-      customerPhotoBase64.substring(0, 50)
-    );
-    console.log("Hairstyle image base64 length:", hairstyleImageBase64.length);
-    console.log(
-      "Hairstyle image starts with:",
-      hairstyleImageBase64.substring(0, 50)
-    );
+    console.log("Generating hairstyle:", hairstyleName, "with color:", colorName);
 
-    // Prepare content with text prompt and images
+    // Prepare content with text prompt and customer photo
+    // No reference image needed - Gemini generates from text description!
     const contents = [
       {
-        text: `You are a professional hair stylist AI. Apply the hairstyle from the second image to the person in the first image.
+        text: `You are a professional hair stylist AI. Apply a "${hairstyleName}" hairstyle to the person in the image.
 
 Instructions:
-- Apply the "${hairstyleName}" hairstyle shown in the reference image
-${customDescription ? `- ${customDescription}\n` : ''}- Change the hair color to ${colorName} (${hairColor})
+- Apply the "${hairstyleName}" hairstyle to the person
+${customDescription ? `- Additional requirements: ${customDescription}\n` : ''}- Change the hair color to ${colorName} (${hairColor})
 - Make the result look photorealistic and natural
 - Preserve the person's face, skin tone, and all facial features exactly
-- Blend the hairstyle naturally with the person's head shape
-- Maintain proper lighting and shadows
-- The final image should look like a professional salon preview
+- Blend the hairstyle naturally with the person's head shape and face structure
+- Maintain proper lighting and shadows for realism
+- The final image should look like a professional salon preview photo
 
-Generate only the final image, no text.`,
+Generate only the final image with the new hairstyle, no text.`,
       },
       {
         inlineData: {

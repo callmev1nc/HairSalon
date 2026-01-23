@@ -311,6 +311,59 @@
     border-radius: 12px;
 }
 
+/* Icon-Based Hairstyle Selection */
+.hairstyles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hairstyle-option {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 140px;
+    justify-content: center;
+}
+
+.hairstyle-option:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+}
+
+.hairstyle-option.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.hairstyle-icon {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.hairstyle-name {
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.hairstyle-recommendation {
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
 /* Color Selector */
 .color-section {
     padding: var(--spacing-lg);
@@ -854,4 +907,901 @@
 .loading-text {
     font-size: 1.25rem;
     color: var(--text-secondary);
+}
+
+/* Preview Modal */
+.preview-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease;
+    padding: var(--spacing-lg);
+}
+
+.preview-modal-content {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    max-width: 95vw;
+    max-height: 95vh;
+    position: relative;
+    animation: slideUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.modal-close-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.modal-actions .btn {
+    min-width: 160px;
+}
+
+/* Before/After Comparison */
+.comparison-container {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+    max-height: 60vh;
+    margin-bottom: var(--spacing-md);
+}
+
+.comparison-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.comparison-label {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.comparison-side.before .comparison-label {
+    background: rgba(100, 100, 100, 0.8);
+}
+
+.comparison-side.after .comparison-label {
+    background: rgba(99, 102, 241, 0.8);
+}
+
+.comparison-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+}
+
+.comparison-divider {
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--primary) 20%,
+        var(--primary) 80%,
+        transparent
+    );
+    margin: 0 var(--spacing-sm);
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 768px) {
+    .comparison-container {
+        flex-direction: column;
+        max-height: none;
+    }
+
+    .comparison-divider {
+        width: 100%;
+        height: 2px;
+        margin: var(--spacing-sm) 0;
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--primary) 20%,
+            var(--primary) 80%,
+            transparent
+        );
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Language Selector Styles */
+.language-selector {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.language-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.language-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.language-btn.active {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+.flag {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.lang-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   PREMIUM WELCOME PAGE STYLES
+   ======================================== */
+
+.welcome-page-premium {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    background: radial-gradient(ellipse at top left, rgba(183, 110, 121, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(205, 127, 50, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #FAF8F5 0%, #FFFFFF 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background orbs */
+.welcome-page-premium::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(183, 110, 121, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -250px;
+    right: -250px;
+    animation: float 20s ease-in-out infinite;
+}
+
+.welcome-page-premium::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(205, 127, 50, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    bottom: -200px;
+    left: -200px;
+    animation: float 15s ease-in-out infinite reverse;
+}
+
+/* Premium Language Cards */
+.language-card-premium {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 40px;
+    background: white;
+    border: 2px solid rgba(183, 110, 121, 0.15);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s var(--ease-premium);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.language-card-premium .flag {
+    font-size: 3.5rem;
+}
+
+.language-card-premium .lang-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+}
+
+.language-card-premium:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 40px rgba(183, 110, 121, 0.2);
+}
+
+/* Premium Gender Cards */
+.gender-card-premium {
+    flex: 1;
+    padding: 48px 32px;
+    background: white;
+    border: 3px solid rgba(183, 110, 121, 0.2);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.4s var(--ease-premium);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.gender-card-premium .gender-icon {
+    font-size: 5rem;
+    margin-bottom: 8px;
+}
+
+.gender-card-premium:hover {
+    border-color: var(--primary);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(183, 110, 121, 0.25);
+}
+
+.gender-card-premium.selected {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(183, 110, 121, 0.1) 0%, rgba(205, 127, 50, 0.05) 100%);
+    box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.15), 0 12px 40px rgba(183, 110, 121, 0.25);
+}
+
+/* Float Animation */
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, 30px) scale(1.1); }
+}
+
+/* Fade In Animation */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   PREMIUM CAMERA PAGE STYLES
+   ======================================== */
+
+/* Premium Camera Container */
+.camera-container-premium {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 4/3;
+    background: #1A1A1A;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 4px solid rgba(183, 110, 121, 0.2);
+}
+
+.camera-container-premium video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Face Detection Overlay */
+.face-detection-overlay {
+    position: absolute;
+    inset: 20px;
+    border: 3px dashed rgba(183, 110, 121, 0.5);
+    border-radius: 20px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.face-detection-overlay.active {
+    opacity: 1;
+    animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% { border-color: rgba(183, 110, 121, 0.5); }
+    50% { border-color: rgba(183, 110, 121, 1); }
+}
+
+/* Premium Capture Button */
+.capture-button-premium {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    border: 6px solid rgba(183, 110, 121, 0.3);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(183, 110, 121, 0.2);
+}
+
+.capture-button-premium::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.capture-button-premium:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(183, 110, 121, 0.3);
+}
+
+.capture-button-premium:hover::before {
+    transform: scale(0.9);
+}
+
+.capture-button-premium:active {
+    transform: scale(0.95);
+}
+
+.capture-button-premium:active::before {
+    transform: scale(0.7);
+}
+
+.capture-button-premium:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.capture-button-premium:disabled:hover::before {
+    transform: scale(1);
+}
+
+/* ========================================
+   PREMIUM STYLES PAGE GALLERY
+   ======================================== */
+
+/* Premium Hairstyle Grid */
+.hairstyles-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hairstyle-card-premium {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 24px;
+    cursor: pointer;
+    transition: all 0.5s var(--ease-premium);
+    border: 2px solid rgba(183, 110, 121, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hairstyle-card-premium:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: 0 20px 60px rgba(183, 110, 121, 0.25);
+}
+
+.hairstyle-card-premium.selected {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(183, 110, 121, 0.12) 0%, rgba(205, 127, 50, 0.06) 100%);
+    box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.2), 0 16px 48px rgba(183, 110, 121, 0.3);
+}
+
+.hairstyle-icon-premium {
+    font-size: 4rem;
+    transition: transform 0.4s ease;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.hairstyle-card-premium:hover .hairstyle-icon-premium {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.hairstyle-name-premium {
+    font-weight: 600;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.recommendation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+}
+
+.recommendation-badge::before {
+    content: '✨';
+    font-size: 1rem;
+}
+
+/* ========================================
+   PREMIUM RATING PAGE STYLES
+   ======================================== */
+
+/* Premium Star Rating */
+.rating-stars-premium {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 48px 0;
+}
+
+.star-premium {
+    font-size: 4rem;
+    color: #E8E4DF;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-bounce);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.star-premium:hover {
+    transform: scale(1.3) rotate(5deg);
+}
+
+.star-premium.filled {
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    animation: star-pop 0.5s var(--ease-bounce);
+}
+
+@keyframes star-pop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+/* Success Animation */
+.success-animation {
+    text-align: center;
+    animation: success-bounce 0.6s ease-out;
+}
+
+@keyframes success-bounce {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ========================================
+   MICRO-INTERACTIONS & ANIMATIONS
+   ======================================== */
+
+/* Button Press Effect */
+.btn-premium:active {
+    animation: button-press 0.2s ease;
+}
+
+@keyframes button-press {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Ripple Effect */
+.ripple-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-effect::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ripple-effect:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+
+/* Loading Dots */
+.loading-dots {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.loading-dots span {
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: dots 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dots {
+    0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Slide Up Animation */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+    animation: slideUp 0.6s ease-out;
+}
+
+/* Staggered Animation Delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Hover Glow Effect */
+.hover-glow {
+    transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+/* Focus Ring */
+.focus-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.2);
+}
+
+/* Smooth Transitions */
+.smooth-transition {
+    transition: all 0.4s var(--ease-premium);
+}
+
+/* Pulse Animation */
+@keyframes pulse-premium {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+.pulse {
+    animation: pulse-premium 2s ease-in-out infinite;
+}
+
+/* ========================================
+   ICON STYLES
+   ======================================== */
+
+/* Base Icon Styles */
+svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Icon Transitions */
+svg {
+    transition: all 0.3s var(--ease-premium);
+}
+
+/* Icon Hover Effects */
+svg:hover {
+    filter: brightness(1.1);
+}
+
+/* Gender Card Icons */
+.gender-icon svg {
+    transition: transform 0.3s var(--ease-premium);
+}
+
+.gender-card-premium:hover .gender-icon svg {
+    transform: scale(1.1);
+}
+
+/* Hairstyle Icons */
+.hairstyle-icon svg {
+    transition: transform 0.3s var(--ease-premium);
+}
+
+.hairstyle-card-premium:hover .hairstyle-icon svg {
+    transform: scale(1.05);
+}
+
+/* Star Rating Icons */
+.rating-star svg {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.rating-star:hover svg {
+    transform: scale(1.15);
+    filter: brightness(1.2);
+}
+
+.rating-star.filled svg {
+    animation: starPop 0.3s ease;
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Face Shape Icons */
+.face-shape-icon svg {
+    transition: transform 0.3s var(--ease-premium);
+}
+
+.face-shape-icon:hover svg {
+    transform: scale(1.05);
+}
+
+/* Logo Icon Animation */
+.logo-icon svg {
+    transition: transform 0.3s var(--ease-premium);
+}
+
+.logo:hover .logo-icon svg {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+/* Refresh/Reset Icon Animation */
+.btn-header-back svg {
+    transition: transform 0.4s ease;
+}
+
+.btn-header-back:hover svg {
+    transform: rotate(-180deg);
+}
+
+/* Slider Handle Icon */
+.comparison-slider-premium svg {
+    transition: transform 0.2s ease;
+}
+
+.comparison-slider-premium:hover svg {
+    transform: scale(1.1);
+}
+
+/* Sparkle Icon Animation */
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+.recommendation-badge svg {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.custom-color-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.custom-color-btn:hover svg {
+    animation: sparkle 0.6s ease-in-out;
+}
+
+/* Warning Icon Animation */
+@keyframes warningPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+svg[style*="#ef4444"] {
+    animation: warningPulse 2s ease-in-out infinite;
+}
+
+/* Celebration Icon Animation */
+@keyframes celebrationBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.success-animation svg {
+    animation: celebrationBounce 1s ease-in-out;
+}
+
+/* Checkmark Icon Animation */
+@keyframes checkmarkPop {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.nav-step.completed .step-number svg {
+    animation: checkmarkPop 0.4s ease;
+}
+
+/* Close Button Icon */
+.modal-close-btn svg {
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.modal-close-btn:hover svg {
+    transform: rotate(90deg);
+}
+
+.modal-close-btn:active svg {
+    transform: rotate(180deg);
+}
+
+/* Icon Accessibility */
+svg:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Responsive Icon Sizes */
+@media (max-width: 768px) {
+    .gender-icon svg {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .hairstyle-icon svg {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .rating-star svg {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .face-shape-icon svg {
+        width: 48px !important;
+        height: 48px !important;
+    }
 }

@@ -6,6 +6,7 @@ import CameraPage from "./pages/CameraPage";
 import StylesPage from "./pages/StylesPage";
 import PreviewPage from "./pages/PreviewPage";
 import RatingPage from "./pages/RatingPage";
+import { TranslationProvider } from "./contexts/TranslationContext";
 import "./App.css";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
     customDescription: null,
     generatedPreview: null,
     landmarks: null,
+    language: localStorage.getItem('preferredLanguage') || 'en',
   });
 
   const updateSession = (updates) => {
@@ -28,41 +30,43 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app">
-        <Header />
-        <main className="main-content">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <WelcomePage session={session} updateSession={updateSession} />
-              }
-            />
-            <Route
-              path="/camera"
-              element={
-                <CameraPage session={session} updateSession={updateSession} />
-              }
-            />
-            <Route
-              path="/styles"
-              element={
-                <StylesPage session={session} updateSession={updateSession} />
-              }
-            />
-            <Route
-              path="/preview"
-              element={
-                <PreviewPage session={session} updateSession={updateSession} />
-              }
-            />
-            <Route
-              path="/rating"
-              element={
-                <RatingPage session={session} updateSession={updateSession} />
-              }
-            />
-          </Routes>
-        </main>
+        <TranslationProvider language={session.language}>
+          <Header session={session} updateSession={updateSession} />
+          <main className="main-content">
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <WelcomePage session={session} updateSession={updateSession} />
+                }
+              />
+              <Route
+                path="/camera"
+                element={
+                  <CameraPage session={session} updateSession={updateSession} />
+                }
+              />
+              <Route
+                path="/styles"
+                element={
+                  <StylesPage session={session} updateSession={updateSession} />
+                }
+              />
+              <Route
+                path="/preview"
+                element={
+                  <PreviewPage session={session} updateSession={updateSession} />
+                }
+              />
+              <Route
+                path="/rating"
+                element={
+                  <RatingPage session={session} updateSession={updateSession} />
+                }
+              />
+            </Routes>
+          </main>
+        </TranslationProvider>
       </div>
     </BrowserRouter>
   );

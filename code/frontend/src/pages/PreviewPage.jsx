@@ -1,14 +1,22 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "../hooks/useTranslation";
+import Icon from "../components/icons/Icon";
 
 function PreviewPage({ session, updateSession }) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
   const [previewImage, setPreviewImage] = useState(null);
   const [error, setError] = useState(null);
 
   const canvasRef = useRef(null);
   const [isLocalPreview, setIsLocalPreview] = useState(false);
+
+  // Before/After slider state
+  const [sliderPosition, setSliderPosition] = useState(50);
+  const [isDragging, setIsDragging] = useState(false);
+  const sliderRef = useRef(null);
 
   // Render local preview using landmarks
   const renderLocalOverlay = async () => {
@@ -134,6 +142,7 @@ function PreviewPage({ session, updateSession }) {
           body: JSON.stringify({
             customerPhoto: session.capturedPhoto,
             styleId: session.selectedStyle.styleId,
+            hairstyleName: session.selectedStyle.name,
             hairColor: session.selectedColor,
             customerId: session.customerId,
             customDescription: session.customDescription || '',
@@ -233,11 +242,39 @@ function PreviewPage({ session, updateSession }) {
     return colors[hex] || hex;
   };
 
+  // Drag handlers for before/after slider
+  const startDrag = (e) => {
+    setIsDragging(true);
+    e.preventDefault();
+  };
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!isDragging || !sliderRef.current) return;
+      const rect = sliderRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const percentage = (x / rect.width) * 100;
+      setSliderPosition(Math.max(0, Math.min(100, percentage)));
+    };
+
+    const handleMouseUp = () => setIsDragging(false);
+
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+    }
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDragging]);
+
   return (
-    <div className="preview-page page">
+    <div className="preview-page page fade-in">
       <div className="page-title">
-        <h1>🪄 Your New Look</h1>
-        <p>Here's how you'll look with your selected hairstyle</p>
+        <h1 style={{ fontFamily: 'var(--font-display)', marginBottom: 8 }}>{t('yourNewLook')}</h1>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>{t('previewSubtitle')}</p>
       </div>
 
       {isLoading ? (
@@ -245,62 +282,163 @@ function PreviewPage({ session, updateSession }) {
           className="loading-overlay"
           style={{ position: "relative", minHeight: 400 }}
         >
-          <div
-            className="loading-spinner"
-            style={{ width: 60, height: 60 }}
-          ></div>
-          <p className="loading-text">AI is generating your preview...</p>
-          <p className="text-muted">This may take a few seconds</p>
+          <div className="loading-spinner-premium"></div>
+          <p className="loading-text" style={{ color: 'var(--text-secondary)', marginTop: 24, fontSize: '1.2rem' }}>{t('aiGenerating')}</p>
+          <p className="text-muted" style={{ color: 'var(--text-muted)' }}>{t('thisMayTake')}</p>
         </div>
       ) : (
-        <div className="preview-layout">
+        <div className="preview-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, maxWidth: 1200, margin: '0 auto' }}>
           <div>
-            {/* Before/After comparison */}
+            {/* Interactive Before/After Slider */}
             <div
+              className="comparison-slider-premium"
+              ref={sliderRef}
               style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 16,
-                marginBottom: 16,
+                position: 'relative',
+                width: '100%',
+                aspectRatio: '3/4',
+                borderRadius: 32,
+                overflow: 'hidden',
+                boxShadow: '0 24px 80px rgba(0, 0, 0, 0.2)',
+                marginBottom: 24,
+                border: '4px solid rgba(183, 110, 121, 0.2)'
               }}
             >
-              <div>
-                <p className="text-muted text-center mb-sm">Before</p>
+              {/* Before Image */}
+              <div
+                className="comparison-image-container comparison-before"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  overflow: 'hidden',
+                  zIndex: 1
+                }}
+              >
                 <img
                   src={session.capturedPhoto}
-                  alt="Original"
-                  className="preview-image"
-                  style={{ aspectRatio: "3/4" }}
-                />
-              </div>
-              <div>
-                <p className="text-muted text-center mb-sm">
-                  {isLocalPreview
-                    ? "After (Local Preview)"
-                    : "After (AI Generated)"}
-                </p>
-                <img
-                  src={previewImage || session.capturedPhoto}
-                  alt="Preview"
-                  className="preview-image"
+                  alt="Before"
                   style={{
-                    aspectRatio: "3/4",
-                    border: "2px solid var(--primary)",
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover'
                   }}
                 />
+                <div
+                  className="comparison-label-premium"
+                  style={{
+                    position: 'absolute',
+                    bottom: 24,
+                    left: 24,
+                    padding: '12px 24px',
+                    background: 'rgba(0, 0, 0, 0.7)',
+                    backdropFilter: 'blur(10px)',
+                    color: 'white',
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 600,
+                    fontSize: '1rem',
+                    borderRadius: 12,
+                    zIndex: 5
+                  }}
+                >
+                  {t('before')}
+                </div>
+              </div>
+
+              {/* After Image (clipped by slider position) */}
+              <div
+                className="comparison-image-container comparison-after"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  overflow: 'hidden',
+                  zIndex: 2,
+                  clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`
+                }}
+              >
+                <img
+                  src={previewImage || session.capturedPhoto}
+                  alt="After"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover'
+                  }}
+                />
+                <div
+                  className="comparison-label-premium"
+                  style={{
+                    position: 'absolute',
+                    bottom: 24,
+                    right: 24,
+                    padding: '12px 24px',
+                    background: 'rgba(183, 110, 121, 0.85)',
+                    backdropFilter: 'blur(10px)',
+                    color: 'white',
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 600,
+                    fontSize: '1rem',
+                    borderRadius: 12
+                  }}
+                >
+                  {t('after')}
+                </div>
+              </div>
+
+              {/* Slider Handle */}
+              <div
+                onMouseDown={startDrag}
+                onTouchStart={startDrag}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  bottom: 0,
+                  left: `${sliderPosition}%`,
+                  width: 6,
+                  background: 'white',
+                  cursor: 'ew-resize',
+                  zIndex: 10,
+                  transform: 'translateX(-50%)',
+                  boxShadow: '0 0 20px rgba(0, 0, 0, 0.5)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                <div style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: 60,
+                  height: 60,
+                  background: 'white',
+                  borderRadius: '50%',
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}>
+                  <Icon name="slider" size={32} color="var(--primary)" />
+                </div>
               </div>
             </div>
 
             {error && (
               <div
-                className="card"
+                className="card card-premium"
                 style={{
                   background: "rgba(239, 68, 68, 0.1)",
                   borderColor: "#ef4444",
+                  borderRadius: 16,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8
                 }}
               >
-                <p style={{ color: "#ef4444" }}>⚠️ {error}</p>
-                <p className="text-muted mt-sm">
+                <p style={{ color: "#ef4444", display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Icon name="warning" size={20} color="#ef4444" /> {error}
+                </p>
+                <p className="text-muted mt-sm" style={{ color: 'var(--text-muted)' }}>
                   Showing original photo. The AI preview requires an internet
                   connection and valid API key.
                 </p>
@@ -309,46 +447,66 @@ function PreviewPage({ session, updateSession }) {
 
             {isLocalPreview && !error && (
               <div
-                className="card"
+                className="card card-premium"
                 style={{
                   background: "rgba(59, 130, 246, 0.1)",
                   borderColor: "#3b82f6",
+                  borderRadius: 16
                 }}
               >
-                <p style={{ color: "#3b82f6" }}>💡 Local preview mode</p>
-                <p className="text-muted mt-sm">
-                  Using offline hair overlay preview. For AI-generated results,
-                  please check your internet connection.
+                <p style={{ color: "#3b82f6" }}>{t('localPreviewMode')}</p>
+                <p className="text-muted mt-sm" style={{ color: 'var(--text-muted)' }}>
+                  {t('localPreviewHint')}
                 </p>
               </div>
             )}
           </div>
 
-          <div className="preview-actions">
-            <div className="preview-info">
-              <h2>Selected Style</h2>
-              <div className="preview-detail">
-                <span>Hairstyle</span>
-                <strong>{session.selectedStyle?.name || "Unknown"}</strong>
+          <div className="preview-actions" style={{ display: 'flex', flexDirection: 'column', gap: 24, justifyContent: 'center' }}>
+            <div className="preview-info card-premium" style={{
+              background: 'var(--bg-card)',
+              borderRadius: 24,
+              padding: 32
+            }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', marginBottom: 24, color: 'var(--primary-dark)' }}>{t('selectedStyle')}</h2>
+              <div className="preview-detail" style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                padding: '12px 0',
+                borderBottom: '1px solid var(--border-color)'
+              }}>
+                <span style={{ color: 'var(--text-secondary)' }}>Hairstyle</span>
+                <strong style={{ fontFamily: 'var(--font-display)' }}>{session.selectedStyle?.name || "Unknown"}</strong>
               </div>
-              <div className="preview-detail">
-                <span>Hair Color</span>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div className="preview-detail" style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                padding: '12px 0',
+                borderBottom: '1px solid var(--border-color)'
+              }}>
+                <span style={{ color: 'var(--text-secondary)' }}>{t('hairColor')}</span>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <div
                     style={{
-                      width: 20,
-                      height: 20,
+                      width: 24,
+                      height: 24,
                       borderRadius: "50%",
                       background: session.selectedColor,
-                      border: "2px solid white",
+                      border: "3px solid white",
+                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
                     }}
                   />
-                  <strong>{getColorName(session.selectedColor)}</strong>
+                  <strong style={{ fontFamily: 'var(--font-body)' }}>{getColorName(session.selectedColor)}</strong>
                 </div>
               </div>
-              <div className="preview-detail">
-                <span>Face Shape</span>
-                <strong>
+              <div className="preview-detail" style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                padding: '12px 0',
+                borderBottom: 'none'
+              }}>
+                <span style={{ color: 'var(--text-secondary)' }}>{t('faceShapeLabel')}</span>
+                <strong style={{ fontFamily: 'var(--font-display)' }}>
                   {session.faceShape
                     ? session.faceShape.charAt(0).toUpperCase() +
                       session.faceShape.slice(1)
@@ -357,29 +515,29 @@ function PreviewPage({ session, updateSession }) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-md">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <button
-                className="btn btn-primary btn-large"
+                className="btn btn-premium btn-premium-primary btn-large"
                 onClick={handleConfirm}
+                style={{ fontSize: '1.1rem', padding: '20px 32px' }}
               >
-                ✅ Confirm This Style
+                {t('confirmThisStyle')}
               </button>
 
-              <button className="btn btn-secondary" onClick={handleTryAnother}>
-                Try Different Style
+              <button className="btn btn-premium btn-premium-secondary" onClick={handleTryAnother} style={{ fontSize: '1rem', padding: '16px 32px' }}>
+                {t('tryDifferentStyle')}
               </button>
 
-              <button className="btn btn-secondary" onClick={handleRetakePhoto}>
-                📷 Retake Photo
+              <button className="btn btn-premium btn-premium-secondary" onClick={handleRetakePhoto} style={{ fontSize: '1rem', padding: '16px 32px' }}>
+                {t('retakePhoto')}
               </button>
               <canvas ref={canvasRef} style={{ display: "none" }} />
             </div>
 
-            <div className="info-card">
-              <h4>💡 For Hairstylist</h4>
-              <p className="text-muted">
-                Show this preview to your hairstylist for reference during the
-                haircut.
+            <div className="info-card card-premium" style={{ padding: 24 }}>
+              <h4 style={{ fontFamily: 'var(--font-display)', marginBottom: 8, color: 'var(--primary-dark)' }}>{t('forHairstylist')}</h4>
+              <p className="text-muted" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                {t('forHairstylistHint')}
               </p>
             </div>
           </div>
