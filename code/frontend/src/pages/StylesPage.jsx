@@ -210,7 +210,25 @@ function StylesPage({ session, updateSession }) {
                                 onClick={() => handleStyleSelect(style)}
                             >
                                 <div className="hairstyle-icon hairstyle-icon-premium">
-                                    <Icon name={session.gender === 'female' ? 'haircutFemale' : session.gender === 'male' ? 'haircutMale' : 'user'} size={48} color="var(--primary)" />
+                                    {style.previewImagePath ? (
+                                        <img
+                                            src={style.previewImagePath}
+                                            alt={style.name}
+                                            className="hairstyle-preview-image"
+                                            loading="lazy"
+                                            onError={(e) => {
+                                                // Fallback to icon if image fails to load
+                                                e.target.style.display = 'none';
+                                                e.target.nextSibling.style.display = 'block';
+                                            }}
+                                        />
+                                    ) : null}
+                                    <Icon
+                                        name={session.gender === 'female' ? 'haircutFemale' : session.gender === 'male' ? 'haircutMale' : 'user'}
+                                        size={48}
+                                        color="var(--primary)"
+                                        style={{ display: style.previewImagePath ? 'none' : 'block' }}
+                                    />
                                 </div>
                                 <div className="hairstyle-name hairstyle-name-premium">{style.name}</div>
                                 {style.reasons?.length > 0 && (

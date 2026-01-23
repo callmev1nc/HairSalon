@@ -9,7 +9,8 @@ router.get('/', (req, res) => {
         const hairstyles = hairstyleOps.getAll();
         res.json(hairstyles.map(h => ({
             ...h,
-            compatibleFaceShapes: JSON.parse(h.compatibleFaceShapes || '[]')
+            compatibleFaceShapes: JSON.parse(h.compatibleFaceShapes || '[]'),
+            previewImagePath: h.previewImagePath ? `/assets/preview/${h.previewImagePath.replace(/\\/g, '/')}` : null
         })));
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -22,7 +23,8 @@ router.get('/gender/:gender', (req, res) => {
         const hairstyles = hairstyleOps.getByGender(req.params.gender);
         res.json(hairstyles.map(h => ({
             ...h,
-            compatibleFaceShapes: JSON.parse(h.compatibleFaceShapes || '[]')
+            compatibleFaceShapes: JSON.parse(h.compatibleFaceShapes || '[]'),
+            previewImagePath: h.previewImagePath ? `/assets/preview/${h.previewImagePath.replace(/\\/g, '/')}` : null
         })));
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -38,7 +40,8 @@ router.get('/:id', (req, res) => {
         }
         res.json({
             ...hairstyle,
-            compatibleFaceShapes: JSON.parse(hairstyle.compatibleFaceShapes || '[]')
+            compatibleFaceShapes: JSON.parse(hairstyle.compatibleFaceShapes || '[]'),
+            previewImagePath: hairstyle.previewImagePath ? `/assets/preview/${hairstyle.previewImagePath.replace(/\\/g, '/')}` : null
         });
     } catch (error) {
         res.status(500).json({ error: error.message });

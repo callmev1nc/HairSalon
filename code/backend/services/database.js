@@ -44,6 +44,9 @@ function initDatabase() {
       compatibleFaceShapes TEXT DEFAULT '[]',
       assetPath TEXT NOT NULL,
       description TEXT,
+      previewImagePath TEXT,
+      previewGeneratedAt DATETIME,
+      previewGenerationStatus TEXT DEFAULT 'pending',
       synced INTEGER DEFAULT 0
     );
 
@@ -70,6 +73,23 @@ function initDatabase() {
       synced INTEGER DEFAULT 0
     );
   `);
+
+    // Add new columns to existing hairstyles table (for databases created before this update)
+    try {
+      db.exec(`ALTER TABLE hairstyles ADD COLUMN previewImagePath TEXT`);
+    } catch (e) {
+      // Column already exists, ignore error
+    }
+    try {
+      db.exec(`ALTER TABLE hairstyles ADD COLUMN previewGeneratedAt DATETIME`);
+    } catch (e) {
+      // Column already exists, ignore error
+    }
+    try {
+      db.exec(`ALTER TABLE hairstyles ADD COLUMN previewGenerationStatus TEXT DEFAULT 'pending'`);
+    } catch (e) {
+      // Column already exists, ignore error
+    }
 
     console.log('📦 Database tables created');
     return db;
@@ -148,6 +168,85 @@ const hairstyleOps = {
             hairstyle.assetPath,
             hairstyle.description || ''
         );
+    },
+
+    // Preview image operations
+    updatePreviewImagePath: (styleId, imagePath) => {
+        const stmt = getDb().prepare(`
+            UPDATE hairstyles
+            SET previewImagePath = ?,
+                previewGeneratedAt = CURRENT_TIMESTAMP,
+                previewGenerationStatus = 'generated'
+            WHERE styleId = ?
+        `);
+        return stmt.run(imagePath, styleId);
+    },
+
+    getMissingPreviews: (genderType) => {
+        const stmt = getDb().prepare(`
+            SELECT * FROM hairstyles
+            WHERE genderType = ?
+              AND (previewGenerationStatus != 'generated' OR previewGenerationStatus IS NULL)
+            ORDER BY styleId
+        `);
+        return stmt.all(genderType);
+    },
+
+    getAllMissingPreviews: () => {
+        const stmt = getDb().prepare(`
+            SELECT * FROM hairstyles
+            WHERE previewGenerationStatus != 'generated' OR previewGenerationStatus IS NULL
+            ORDER BY genderType, styleId
+        `);
+        return stmt.all();
+    },
+
+    markPreviewGenerationFailed: (styleId, error) => {
+        const stmt = getDb().prepare(`
+            UPDATE hairstyles
+            SET previewGenerationStatus = 'failed'
+            WHERE styleId = ?
+        `);
+        console.error(`❌ Failed to generate preview for ${styleId}:`, error);
+        return stmt.run(styleId);
+    },
+
+    getPreviewGenerationStats: () => {
+        const stmt = getDb().prepare(`
+            SELECT
+                genderType,
+                COUNT(*) as total,
+                SUM(CASE WHEN previewGenerationStatus = 'generated' THEN 1 ELSE 0 END) as generated,
+                SUM(CASE WHEN previewGenerationStatus = 'pending' OR previewGenerationStatus IS NULL THEN 1 ELSE 0 END) as pending,
+                SUM(CASE WHEN previewGenerationStatus = 'failed' THEN 1 ELSE 0 END) as failed
+            FROM hairstyles
+            GROUP BY genderType
+        `);
+        const byGender = stmt.all();
+
+        const totalStmt = getDb().prepare(`
+            SELECT
+                COUNT(*) as total,
+                SUM(CASE WHEN previewGenerationStatus = 'generated' THEN 1 ELSE 0 END) as generated,
+                SUM(CASE WHEN previewGenerationStatus = 'pending' OR previewGenerationStatus IS NULL THEN 1 ELSE 0 END) as pending,
+                SUM(CASE WHEN previewGenerationStatus = 'failed' THEN 1 ELSE 0 END) as failed
+            FROM hairstyles
+        `);
+        const overall = totalStmt.get();
+
+        return {
+            byGender,
+            ...overall,
+            byGender: byGender.reduce((acc, item) => {
+                acc[item.genderType] = {
+                    total: item.total,
+                    generated: item.generated,
+                    pending: item.pending,
+                    failed: item.failed
+                };
+                return acc;
+            }, {})
+        };
     }
 };
 

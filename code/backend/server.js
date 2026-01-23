@@ -8,6 +8,7 @@ const customersRouter = require('./routes/customers');
 const hairstylesRouter = require('./routes/hairstyles');
 const ratingsRouter = require('./routes/ratings');
 const generateRouter = require('./routes/generate');
+const hairstyleImagesRouter = require('./routes/hairstyleImages');
 
 // Import services
 const { initDatabase } = require('./services/database');
@@ -24,11 +25,19 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 // Serve static assets
 app.use('/assets', express.static(path.join(__dirname, '../assets')));
 
+// Serve AI-generated preview images (with caching)
+app.use('/assets/preview', express.static(path.join(__dirname, '../assets/hair-preview'), {
+  maxAge: '7d', // Cache for 7 days
+  etag: true,
+  lastModified: true
+}));
+
 // API Routes
 app.use('/api/customers', customersRouter);
 app.use('/api/hairstyles', hairstylesRouter);
 app.use('/api/ratings', ratingsRouter);
 app.use('/api/generate', generateRouter);
+app.use('/api/hairstyle-images', hairstyleImagesRouter);
 
 // Health check
 app.get('/api/health', (req, res) => {
