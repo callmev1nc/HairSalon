@@ -1824,3 +1824,83 @@ svg:focus-visible {
         height: 48px !important;
     }
 }
+
+/* Voice-to-Text Microphone Button Styles */
+
+/* Textarea wrapper for relative positioning */
+.textarea-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Microphone button - positioned inside textarea */
+.mic-button {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(183, 110, 121, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.mic-button:hover {
+    background: rgba(183, 110, 121, 0.2);
+    transform: scale(1.05);
+}
+
+/* Recording state - pulsing red animation */
+.mic-button.recording {
+    background: rgba(239, 68, 68, 0.2);
+    animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+    }
+}
+
+/* Transcribing state */
+.mic-button.transcribing {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mic-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Transcribing status text */
+.transcribing-text {
+    color: var(--primary);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transcribing-text::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--primary);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

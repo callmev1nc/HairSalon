@@ -14,6 +14,7 @@ import RefreshIcon from './RefreshIcon';
 import SliderIcon from './SliderIcon';
 import SparkleIcon from './SparkleIcon';
 import UserIcon from './UserIcon';
+import MicrophoneIcon from './MicrophoneIcon';
 import RoundIcon from './FaceShapes/RoundIcon';
 import OvalIcon from './FaceShapes/OvalIcon';
 import SquareIcon from './FaceShapes/SquareIcon';
@@ -38,6 +39,7 @@ const Icon = ({ name, size = 24, color = 'currentColor', className = '', style =
     'slider': SliderIcon,
     'sparkle': SparkleIcon,
     'user': UserIcon,
+    'microphone': MicrophoneIcon,
     'round': RoundIcon,
     'oval': OvalIcon,
     'square': SquareIcon,

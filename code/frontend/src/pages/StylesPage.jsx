@@ -29,6 +29,10 @@ function StylesPage({ session, updateSession }) {
     const [showCustomColorPicker, setShowCustomColorPicker] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
+    // Voice recording state
+    const [isRecording, setIsRecording] = useState(false);
+    const [isTranscribing, setIsTranscribing] = useState(false);
+
     // Modal state for preview
     const [showPreviewModal, setShowPreviewModal] = useState(false);
     const [generatedPreview, setGeneratedPreview] = useState(null);
@@ -109,6 +113,113 @@ function StylesPage({ session, updateSession }) {
         const color = e.target.value;
         setSelectedColor(color);
         updateSession({ selectedColor: color });
+    };
+
+    // Voice recording functions
+    const startRecording = async () => {
+        try {
+            // Check if browser supports MediaRecorder API
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Your browser does not support voice recording. Please use Chrome, Firefox, or Safari.');
+                return;
+            }
+
+            // Request microphone access
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+            // Create MediaRecorder
+            const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
+            const mediaRecorder = new MediaRecorder(stream, { mimeType });
+
+            let audioChunks = [];
+
+            mediaRecorder.ondataavailable = (event) => {
+                if (event.data.size > 0) {
+                    audioChunks.push(event.data);
+                }
+            };
+
+            mediaRecorder.onstop = async () => {
+                const audioBlob = new Blob(audioChunks, { type: mimeType });
+                const reader = new FileReader();
+
+                reader.onloadend = async () => {
+                    const arrayBuffer = reader.result;
+                    // Convert to base64
+                    const base64Audio = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+
+                    setIsTranscribing(true);
+
+                    try {
+                        // Send to backend for transcription
+                        const response = await fetch('/api/voice-to-text/transcribe', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                audioData: base64Audio,
+                                mimeType: mimeType
+                            })
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success && result.text) {
+                            // Append transcribed text to existing description
+                            const existingText = session.customDescription || '';
+                            const newText = existingText
+                                ? `${existingText} ${result.text}`
+                                : result.text;
+
+                            // Enforce 500 character limit
+                            const truncatedText = newText.substring(0, 500);
+                            updateSession({ customDescription: truncatedText });
+                        } else {
+                            alert(`Transcription failed: ${result.error || 'Unknown error'}`);
+                        }
+                    } catch (error) {
+                        console.error('Transcription error:', error);
+                        alert('Failed to transcribe audio. Please try again.');
+                    } finally {
+                        setIsTranscribing(false);
+
+                        // Stop all tracks to release microphone
+                        stream.getTracks().forEach(track => track.stop());
+                    }
+                };
+
+                reader.readAsArrayBuffer(audioBlob);
+            };
+
+            // Start recording
+            mediaRecorder.start();
+            setIsRecording(true);
+
+            // Store recorder instance to stop it later
+            window.currentMediaRecorder = mediaRecorder;
+
+            // Auto-stop after 60 seconds
+            setTimeout(() => {
+                if (isRecording) {
+                    stopRecording();
+                }
+            }, 60000);
+
+        } catch (error) {
+            console.error('Error starting recording:', error);
+            if (error.name === 'NotAllowedError') {
+                alert('Microphone access denied. Please allow microphone access in your browser settings.');
+            } else {
+                alert('Failed to start recording. Please check your microphone.');
+            }
+        }
+    };
+
+    const stopRecording = () => {
+        const recorder = window.currentMediaRecorder;
+        if (recorder && recorder.state !== 'inactive') {
+            recorder.stop();
+        }
+        setIsRecording(false);
     };
 
     // Generate preview using Gemini API
@@ -328,22 +439,37 @@ function StylesPage({ session, updateSession }) {
                             </div>
                         </div>
 
-                        <textarea
-                            className="description-textarea input-premium"
-                            placeholder="E.g., Make it wavier, add more volume on top, side swept bangs, make it look more natural, etc."
-                            value={session.customDescription || ''}
-                            onChange={(e) => {
-                                const description = e.target.value;
-                                updateSession({ customDescription: description });
-                            }}
-                            rows={3}
-                            maxLength={500}
-                        />
+                        <div className="textarea-wrapper">
+                            <textarea
+                                className="description-textarea input-premium"
+                                placeholder="E.g., Make it wavier, add more volume on top, side swept bangs, make it look more natural, etc."
+                                value={session.customDescription || ''}
+                                onChange={(e) => {
+                                    const description = e.target.value;
+                                    updateSession({ customDescription: description });
+                                }}
+                                rows={3}
+                                maxLength={500}
+                                disabled={isTranscribing}
+                            />
+
+                            {/* Microphone button - positioned inside textarea */}
+                            <button
+                                className={`mic-button ${isRecording ? 'recording' : ''} ${isTranscribing ? 'transcribing' : ''}`}
+                                onClick={isRecording ? stopRecording : startRecording}
+                                disabled={isTranscribing}
+                                title={isRecording ? "Stop recording" : "Start recording"}
+                                type="button"
+                            >
+                                <Icon name="microphone" size={20} color={isRecording ? "#ef4444" : "var(--text-secondary)"} />
+                            </button>
+                        </div>
 
                         <div className="description-footer">
                             <span className="char-count" style={{ color: 'var(--text-muted)' }}>
                                 {(session.customDescription || '').length} / 500 characters
                             </span>
+                            {isTranscribing && <span className="transcribing-text">Transcribing...</span>}
                             {session.customDescription && (
                                 <button
                                     className="clear-btn"

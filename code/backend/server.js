@@ -9,6 +9,7 @@ const hairstylesRouter = require('./routes/hairstyles');
 const ratingsRouter = require('./routes/ratings');
 const generateRouter = require('./routes/generate');
 const hairstyleImagesRouter = require('./routes/hairstyleImages');
+const voiceToTextRouter = require('./routes/voiceToText');
 
 // Import services
 const { initDatabase } = require('./services/database');
@@ -38,6 +39,7 @@ app.use('/api/hairstyles', hairstylesRouter);
 app.use('/api/ratings', ratingsRouter);
 app.use('/api/generate', generateRouter);
 app.use('/api/hairstyle-images', hairstyleImagesRouter);
+app.use('/api/voice-to-text', voiceToTextRouter);
 
 // Health check
 app.get('/api/health', (req, res) => {
