@@ -6,7 +6,7 @@ const FemaleIcon = ({ color = 'currentColor' }) => (
     <circle cx="12" cy="6" r="4" stroke={color} strokeWidth="2" fill="none" />
     {/* Body with dress shape */}
     <path
-      d="M12 12v8M6 18c0-2 2-5 2-6 2 1 1 5 1 6-1"
+      d="M12 10v8 M8 18c-2 2-2 5 0 7h8c2-2 2-5 0-7"
       stroke={color}
       strokeWidth="2"
       strokeLinecap="round"
